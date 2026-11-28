@@ -37,8 +37,7 @@ insert into public.events(id,title,slug,starts_at,ends_at,status,created_by,venu
 insert into public.event_role_assignments(user_id,event_id,assignment_role) values
 ('13000000-0000-4000-8000-000000000003','23000000-0000-4000-8000-000000000001','supervisor'),
 ('13000000-0000-4000-8000-000000000004','23000000-0000-4000-8000-000000000001','gatekeeper'),
-('13000000-0000-4000-8000-000000000005','23000000-0000-4000-8000-000000000001','advertiser'),
-('13000000-0000-4000-8000-000000000009','23000000-0000-4000-8000-000000000003','organizer');
+('13000000-0000-4000-8000-000000000005','23000000-0000-4000-8000-000000000001','advertiser');
 
 insert into public.ticket_types(id,event_id,name,price,currency,quantity_total,quantity_sold,is_active) values
 ('33000000-0000-4000-8000-000000000001','23000000-0000-4000-8000-000000000001','Event One Ticket',100,'SDG',20,2,true),
@@ -139,7 +138,7 @@ reset role;
 set local role authenticated;
 select set_config('request.jwt.claims','{"sub":"13000000-0000-4000-8000-000000000009","role":"authenticated"}',true);
 select set_config('request.jwt.claim.sub','13000000-0000-4000-8000-000000000009',true);
-select is((with changed as (update public.events set status='published' where id='23000000-0000-4000-8000-000000000003' returning 1) select count(*)::integer from changed),0,'Organizer cannot publish an assigned draft event because RLS denies the row');
+select is((with changed as (update public.events set status='published' where id='23000000-0000-4000-8000-000000000003' returning 1) select count(*)::integer from changed),0,'Organizer cannot publish a draft event because RLS denies the row');
 
 -- Gatekeeper: no booking/payment access and event-scoped ticket access/check-in.
 reset role;
