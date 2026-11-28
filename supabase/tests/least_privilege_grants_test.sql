@@ -1,6 +1,6 @@
 begin;
 
-select plan(21);
+select plan(23);
 
 -- Anonymous API clients must never have direct table-level write privileges.
 select ok(
@@ -82,6 +82,43 @@ select ok(
       )
   ),
   'service_role has no TRUNCATE, REFERENCES, TRIGGER, or MAINTAIN privilege'
+);
+
+select ok(
+  not exists (
+    select 1
+    from pg_attribute a
+    join pg_class c on c.oid = a.attrelid
+    join pg_namespace n on n.oid = c.relnamespace
+    cross join lateral aclexplode(a.attacl) acl
+    where n.nspname = 'public'
+      and a.attnum > 0
+      and not a.attisdropped
+      and acl.grantee = (select oid from pg_roles where rolname = 'anon')
+      and acl.privilege_type in ('INSERT', 'UPDATE', 'DELETE')
+  ),
+  'anon has no column-level INSERT, UPDATE, or DELETE privileges'
+);
+
+select ok(
+  not exists (
+    select 1
+    from pg_attribute a
+    join pg_class c on c.oid = a.attrelid
+    join pg_namespace n on n.oid = c.relnamespace
+    cross join lateral aclexplode(a.attacl) acl
+    where n.nspname = 'public'
+      and a.attnum > 0
+      and not a.attisdropped
+      and acl.grantee = (select oid from pg_roles where rolname = 'authenticated')
+      and acl.privilege_type in ('INSERT', 'UPDATE', 'DELETE')
+      and not (
+        (c.relname = 'events' and a.attname = 'status' and acl.privilege_type = 'UPDATE')
+        or (c.relname = 'profiles' and a.attname in ('full_name', 'phone') and acl.privilege_type = 'UPDATE')
+        or (c.relname = 'notifications' and a.attname = 'is_read' and acl.privilege_type = 'UPDATE')
+      )
+  ),
+  'authenticated column-level writes are limited to event status, profile details, and notification read state'
 );
 
 select ok(
