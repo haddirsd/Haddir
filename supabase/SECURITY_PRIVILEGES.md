@@ -10,7 +10,7 @@ application APIs, or existing `service_role` DML privileges.
 
 The application retains only these direct write paths:
 
-- `events.status`: column-level UPDATE for event publishing.
+- `events.status`: column-level UPDATE; the existing `events` RLS policy continues to restrict status changes to owner/admin.
 - `legal_acceptances`: INSERT for organizer consent.
 - `push_subscriptions`: DELETE for removing a user's subscription.
 - `profiles.full_name` and `profiles.phone`: existing column-level UPDATE.
@@ -49,6 +49,8 @@ Supabase Support confirmed that customers cannot alter default privileges owned
 by `supabase_admin`, and Supabase cannot apply a per-project override. These
 defaults are managed platform settings and are documented separately from
 application-owned permissions.
+
+The migration does not revoke or alter any existing `service_role` privileges. Default-privilege changes are limited to `anon` and `authenticated` for postgres-owned future objects.
 
 The migration intentionally contains no `ALTER DEFAULT PRIVILEGES FOR ROLE
 supabase_admin` statement and does not attempt to grant membership in that role
