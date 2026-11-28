@@ -32,7 +32,7 @@ grant insert on table public.legal_acceptances to authenticated;
 -- A signed-in user may remove their own push subscription.
 grant delete on table public.push_subscriptions to authenticated;
 
--- Future postgres-created public objects must receive explicit grants.
+-- Future postgres-created public objects must receive explicit grants to anon/authenticated.
 alter default privileges for role postgres in schema public
   revoke all on tables from anon, authenticated;
 
