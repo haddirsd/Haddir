@@ -43,7 +43,8 @@ therefore receive explicit grants when callers other than the owner need them.
 
 Migrations that intentionally expose a new object must add explicit, minimal
 GRANT statements and appropriate RLS policies where the object is a table in an
-exposed schema. New service-role access must also be granted explicitly.
+exposed schema. For `service_role`, review the existing default privileges before
+relying on automatic access; this migration deliberately leaves them unchanged.
 
 ## Supabase-managed supabase_admin defaults
 
