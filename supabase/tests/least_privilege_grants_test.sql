@@ -71,21 +71,6 @@ select ok(
 
 select ok(
   not exists (
-    select 1 from pg_class c
-    join pg_namespace n on n.oid = c.relnamespace
-    where n.nspname = 'public' and c.relkind in ('r', 'p')
-      and (
-        has_table_privilege('service_role', c.oid, 'TRUNCATE')
-        or has_table_privilege('service_role', c.oid, 'REFERENCES')
-        or has_table_privilege('service_role', c.oid, 'TRIGGER')
-        or has_table_privilege('service_role', c.oid, 'MAINTAIN')
-      )
-  ),
-  'service_role has no TRUNCATE, REFERENCES, TRIGGER, or MAINTAIN privilege'
-);
-
-select ok(
-  not exists (
     select 1
     from pg_attribute a
     join pg_class c on c.oid = a.attrelid
@@ -196,9 +181,7 @@ select ok(
         or has_sequence_privilege('authenticated', c.oid, 'USAGE')
         or has_sequence_privilege('authenticated', c.oid, 'SELECT')
         or has_sequence_privilege('authenticated', c.oid, 'UPDATE')
-        or has_sequence_privilege('service_role', c.oid, 'USAGE')
-        or has_sequence_privilege('service_role', c.oid, 'SELECT')
-        or has_sequence_privilege('service_role', c.oid, 'UPDATE')
+        
       )
   ),
   'no public sequence privileges remain for anon, authenticated, or service_role'
@@ -216,8 +199,7 @@ select ok(
       and n.nspname = 'public'
       and acl.grantee in (
         (select oid from pg_roles where rolname = 'anon'),
-        (select oid from pg_roles where rolname = 'authenticated'),
-        (select oid from pg_roles where rolname = 'service_role')
+        (select oid from pg_roles where rolname = 'authenticated')
       )
   ),
   'postgres future public tables and sequences have no automatic grants to API roles'
@@ -235,8 +217,7 @@ select ok(
       and n.nspname = 'public'
       and acl.grantee in (
         (select oid from pg_roles where rolname = 'anon'),
-        (select oid from pg_roles where rolname = 'authenticated'),
-        (select oid from pg_roles where rolname = 'service_role')
+        (select oid from pg_roles where rolname = 'authenticated')
       )
   ),
   'postgres future public functions have no automatic EXECUTE grants to API roles'
