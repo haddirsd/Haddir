@@ -82,7 +82,7 @@ select throws_ok(
   'P0001','ليست لديك صلاحية تعديل أدوار المستخدمين','Customer cannot change platform roles'
 );
 select throws_ok(
-  $update public.profiles set role='admin' where id='13000000-0000-4000-8000-000000000001'$,
+  $$update public.profiles set role='admin' where id='13000000-0000-4000-8000-000000000001'$$,
   '42501',null,'Customer cannot directly update their own role column'
 );
 select is((with changed as (update public.events set status='cancelled' where id='23000000-0000-4000-8000-000000000002' returning 1) select count(*)::integer from changed),0,'Customer cannot update event status because RLS denies the row');
@@ -99,7 +99,7 @@ select is((select count(*)::integer from public.bookings),2,'Supervisor can read
 select is((select count(*)::integer from public.payment_submissions),2,'Supervisor can read payment submissions for the assigned event only');
 select is((select count(*)::integer from public.profiles where id<>'13000000-0000-4000-8000-000000000003'),0,'Supervisor cannot read other users profiles');
 select throws_ok(
-  $update public.events set description='unauthorized supervisor edit' where id='23000000-0000-4000-8000-000000000001'$,
+  $$update public.events set description='unauthorized supervisor edit' where id='23000000-0000-4000-8000-000000000001'$$,
   '42501',null,'Supervisor cannot update event details without table-level UPDATE privilege'
 );
 select is((with changed as (update public.events set status='cancelled' where id='23000000-0000-4000-8000-000000000001' returning 1) select count(*)::integer from changed),0,'Supervisor cannot update event status because RLS denies the row');
@@ -236,7 +236,7 @@ select set_config('request.jwt.claim.sub','13000000-0000-4000-8000-000000000007'
 
 select is((with changed as (update public.events set status='cancelled' where id='23000000-0000-4000-8000-000000000002' returning 1) select count(*)::integer from changed),1,'Owner can update event status');
 select lives_ok(
-  $select public.admin_update_profile_role('13000000-0000-4000-8000-000000000008','admin',null)$,
+  $$select public.admin_update_profile_role('13000000-0000-4000-8000-000000000008','admin',null)$$,
   'Owner can promote a user to admin'
 );
 select is((select role from public.profiles where id='13000000-0000-4000-8000-000000000008'),'admin','Owner promotion updates the target role');
