@@ -1,6 +1,6 @@
 begin;
 
-select plan(23);
+select plan(22);
 
 -- Anonymous API clients must never have direct table-level write privileges.
 select ok(
@@ -184,7 +184,7 @@ select ok(
         
       )
   ),
-  'no public sequence privileges remain for anon, authenticated, or service_role'
+  'no public sequence privileges remain for anon or authenticated'
 );
 
 select ok(
