@@ -27,10 +27,12 @@ direct table-level INSERT, UPDATE, or DELETE privileges.
 
 For objects created by `postgres` in the `public` schema:
 
-- New tables receive no automatic table privileges for `anon`,
-  `authenticated`, or `service_role`.
-- New sequences receive no automatic sequence privileges for those roles.
-- New public functions receive no automatic EXECUTE privilege for those roles.
+- New tables receive no automatic table privileges for `anon` or
+  `authenticated`.
+- New sequences receive no automatic sequence privileges for `anon` or
+  `authenticated`.
+- New public functions receive no automatic EXECUTE privilege for `anon` or
+  `authenticated`.
 - PostgreSQL's default EXECUTE grant to `PUBLIC` is revoked for future
   `postgres`-created functions.
 
@@ -50,7 +52,7 @@ by `supabase_admin`, and Supabase cannot apply a per-project override. These
 defaults are managed platform settings and are documented separately from
 application-owned permissions.
 
-The migration does not revoke or alter any existing `service_role` privileges. Default-privilege changes are limited to `anon` and `authenticated` for postgres-owned future objects.
+The migration does not revoke or alter any existing `service_role` privileges or its postgres-owned default privileges. Default-privilege changes are limited to `anon` and `authenticated` for postgres-owned future objects.
 
 The migration intentionally contains no `ALTER DEFAULT PRIVILEGES FOR ROLE
 supabase_admin` statement and does not attempt to grant membership in that role
