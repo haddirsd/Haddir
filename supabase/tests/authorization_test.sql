@@ -1,6 +1,6 @@
 begin;
 
-select plan(47);
+select plan(48);
 
 -- Isolated identities for every platform role.
 insert into auth.users (
