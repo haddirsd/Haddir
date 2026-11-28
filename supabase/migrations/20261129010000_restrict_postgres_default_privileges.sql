@@ -12,7 +12,7 @@ begin;
 -- Remove non-API table privileges that are not needed by application roles.
 revoke truncate, references, trigger, maintain
   on all tables in schema public
-  from anon, authenticated, service_role;
+  from anon, authenticated;
 
 -- Remove broad table-level writes inherited from postgres's previous defaults.
 -- The application only needs the narrow direct writes re-granted below.
@@ -23,6 +23,8 @@ revoke insert, update, delete
 -- Preserve the verified authenticated direct-write paths.
 -- Event publishing changes only the status column; other event writes use RPCs.
 grant update (status) on table public.events to authenticated;
+grant update (full_name, phone) on table public.profiles to authenticated;
+grant update (is_read) on table public.notifications to authenticated;
 
 -- Organizer consent is recorded directly by the authenticated client.
 grant insert on table public.legal_acceptances to authenticated;
@@ -32,13 +34,13 @@ grant delete on table public.push_subscriptions to authenticated;
 
 -- Future postgres-created public objects must receive explicit grants.
 alter default privileges for role postgres in schema public
-  revoke all on tables from anon, authenticated, service_role;
+  revoke all on tables from anon, authenticated;
 
 alter default privileges for role postgres in schema public
-  revoke all on sequences from anon, authenticated, service_role;
+  revoke all on sequences from anon, authenticated;
 
 alter default privileges for role postgres in schema public
-  revoke all on functions from anon, authenticated, service_role;
+  revoke all on functions from anon, authenticated;
 
 -- PostgreSQL grants EXECUTE on new functions to PUBLIC by default.
 -- This global default is revoked so future postgres-created functions are
