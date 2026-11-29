@@ -112,7 +112,7 @@ with changed as (
 select is(count(*)::int,0,'Supervisor cannot update event status because RLS denies the row') from changed;
 select is((select description from public.events where id='23000000-0000-4000-8000-000000000001'),null::text,'Supervisor cannot edit event details');
 select throws_ok(
-  $update public.ticket_types set price=999 where id='33000000-0000-4000-8000-000000000001'$,
+  $ticket_update$update public.ticket_types set price=999 where id='33000000-0000-4000-8000-000000000001'$ticket_update$,
   '42501',null,'Supervisor cannot directly update ticket types'
 );
 reset role;
@@ -256,11 +256,11 @@ with changed as (
 )
 select is(count(*)::int,1,'Admin can update event status') from changed;
 select throws_ok(
-  $update public.events set description='unauthorized direct admin edit' where id='23000000-0000-4000-8000-000000000001'$,
+  $event_update$update public.events set description='unauthorized direct admin edit' where id='23000000-0000-4000-8000-000000000001'$event_update$,
   '42501',null,'Admin cannot directly update event description without table-level UPDATE privilege'
 );
 select lives_ok(
-  $select public.save_admin_event(
+  $save_rpc$select public.save_admin_event(
     '23000000-0000-4000-8000-000000000001'::uuid,
     jsonb_build_object(
       'title','Authorization Event One',
@@ -287,7 +287,7 @@ select lives_ok(
       'is_active',true
     )),
     '[]'::jsonb
-  )$,
+  )$save_rpc$,
   'Admin can update event details through the approved save_admin_event RPC'
 );
 select is((select description from public.events where id='23000000-0000-4000-8000-000000000001'),'admin authorized edit','Admin RPC updates event details');
