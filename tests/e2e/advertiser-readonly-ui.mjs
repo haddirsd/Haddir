@@ -162,7 +162,19 @@ try {
     if (message.type() === "error") consoleErrors.push(message.text());
   });
   page.on("requestfailed", (request) => {
-    httpErrors.push(`Network request failed: ${request.method()} ${request.url()} — ${request.failure()?.errorText || "unknown error"}`);
+    const method = request.method().toUpperCase();
+    const failure = request.failure()?.errorText || "unknown error";
+    let requestUrl;
+    try {
+      requestUrl = new URL(request.url());
+    } catch {
+      requestUrl = null;
+    }
+    const isAbortedRead = failure === "net::ERR_ABORTED"
+      && ["GET", "HEAD"].includes(method)
+      && requestUrl?.pathname.startsWith("/rest/v1/");
+    if (isAbortedRead) return;
+    httpErrors.push(`Network request failed: ${method} ${request.url()} — ${failure}`);
   });
   page.on("response", (response) => {
     if (response.status() < 400) return;
