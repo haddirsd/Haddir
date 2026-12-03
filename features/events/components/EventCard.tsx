@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarDays, MapPin } from "lucide-react";
-import type { KeyboardEvent } from "react";
+import { useState, type KeyboardEvent } from "react";
 import type { EventItem } from "../types";
 import { useNearViewport } from "../../../components/ui/useNearViewport";
 
@@ -25,7 +25,7 @@ export function EventCard({ event, variant, onOpen, clone = false }: EventCardPr
     }
   };
 
-  if (!isNearViewport) {
+  if (!isNearViewport || !imageReady) {
     if (variant === "trending") {
       return (
         <article ref={ref} className="trending-card snap-item card-preparation-skeleton trending-preparation"
