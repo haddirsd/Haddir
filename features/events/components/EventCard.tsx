@@ -34,7 +34,7 @@ export function EventCard({ event, variant, onOpen, clone = false }: EventCardPr
         <article ref={ref} className="trending-card snap-item card-preparation-skeleton trending-preparation"
           aria-hidden="true">
           <div className="trending-card-media"><span className="preparation-shimmer preparation-trending-title" /><span className="preparation-shimmer preparation-trending-meta" /></div>
-          {isNearViewport && event.coverImageUrl && <img className="card-preparation-image-loader" src={coverImageUrl} alt="" aria-hidden="true" decoding="async" onLoad={() => setLoadedImageUrl(coverImageUrl)} onError={() => setLoadedImageUrl(coverImageUrl)} />}
+          {isNearViewport && event.coverImageUrl && <img className="card-preparation-image-loader" src={coverImageUrl} alt="" aria-hidden="true" decoding="async" onLoad={() => setLoadedImageUrl(coverImageUrl ?? "")} onError={() => setLoadedImageUrl(coverImageUrl ?? "")} />}
         </article>
       );
     }
