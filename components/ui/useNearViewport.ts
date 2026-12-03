@@ -3,11 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Mounts card content shortly before the card enters the visible viewport.
- * The observer disconnects after the first intersection to avoid scroll work
- * for cards that have already been prepared.
+ * Mounts card content shortly before the card enters its visible scroll area.
+ * The observer disconnects after the first intersection to avoid repeat work.
  */
-export function useNearViewport<T extends HTMLElement>(rootMargin = "320px 0px") {
+export function useNearViewport<T extends HTMLElement>(
+  rootMargin = "320px 0px",
+  rootSelector?: string
+) {
   const ref = useRef<T | null>(null);
   const [isNearViewport, setIsNearViewport] = useState(false);
 
@@ -20,18 +22,19 @@ export function useNearViewport<T extends HTMLElement>(rootMargin = "320px 0px")
       return;
     }
 
+    const root = rootSelector ? element.closest(rootSelector) : null;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         setIsNearViewport(true);
         observer.disconnect();
       },
-      { root: null, rootMargin, threshold: 0 }
+      { root, rootMargin, threshold: 0 }
     );
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [isNearViewport, rootMargin]);
+  }, [isNearViewport, rootMargin, rootSelector]);
 
   return { ref, isNearViewport };
 }
