@@ -13,7 +13,10 @@ type EventCardProps = {
 };
 
 export function EventCard({ event, variant, onOpen, clone = false }: EventCardProps) {
-  const { ref, isNearViewport } = useNearViewport<HTMLElement>(\n    variant === "trending" ? "0px 320px" : "320px 0px",\n    variant === "trending" ? ".trending-carousel" : undefined\n  );
+  const { ref, isNearViewport } = useNearViewport<HTMLElement>(
+    variant === "trending" ? "0px 320px" : "320px 0px",
+    variant === "trending" ? ".trending-carousel" : undefined
+  );
   const open = () => onOpen(event.id);
   const handleKeyDown = (eventKey: KeyboardEvent<HTMLElement>) => {
     if (eventKey.key === "Enter" || eventKey.key === " ") {
