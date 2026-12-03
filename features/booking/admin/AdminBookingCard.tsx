@@ -24,7 +24,7 @@ export function AdminBookingCard({ booking }: { booking: AdminBookingRow }) {
         </div>
         <div className="preparation-shimmer preparation-booking-event" />
         <div className="admin-booking-card-grid preparation-admin-grid">
-          {Array.from({ length: 8 }, (_, index) => <div key={index}><span className="preparation-shimmer preparation-line preparation-line-short" /><span className="preparation-shimmer preparation-line preparation-line-wide" /></div>)}
+          {Array.from({ length: 12 }, (_, index) => <div key={index}><span className="preparation-shimmer preparation-line preparation-line-short" /><span className="preparation-shimmer preparation-line preparation-line-wide" /></div>)}
         </div>
       </article>
     );
