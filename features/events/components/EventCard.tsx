@@ -3,6 +3,7 @@
 import { CalendarDays, MapPin } from "lucide-react";
 import type { KeyboardEvent } from "react";
 import type { EventItem } from "../types";
+import { useNearViewport } from "../../../components/ui/useNearViewport";
 
 type EventCardProps = {
   event: EventItem;
@@ -12,6 +13,7 @@ type EventCardProps = {
 };
 
 export function EventCard({ event, variant, onOpen, clone = false }: EventCardProps) {
+  const { ref, isNearViewport } = useNearViewport<HTMLElement>();
   const open = () => onOpen(event.id);
   const handleKeyDown = (eventKey: KeyboardEvent<HTMLElement>) => {
     if (eventKey.key === "Enter" || eventKey.key === " ") {
@@ -20,9 +22,36 @@ export function EventCard({ event, variant, onOpen, clone = false }: EventCardPr
     }
   };
 
+  if (!isNearViewport) {
+    if (variant === "trending") {
+      return (
+        <article ref={ref} className="trending-card snap-item card-preparation-skeleton trending-preparation"
+          aria-hidden="true">
+          <div className="trending-card-media"><span className="preparation-shimmer preparation-trending-title" /><span className="preparation-shimmer preparation-trending-meta" /></div>
+        </article>
+      );
+    }
+
+    return (
+      <article ref={ref} className="event-list-card event-card-clickable ticket-style-card card-preparation-skeleton"
+        aria-hidden="true">
+        <div className="event-list-main">
+          <div className="event-list-thumb"><span className="preparation-shimmer preparation-thumb" /></div>
+          <div className="event-list-info preparation-list-copy">
+            <span className="preparation-shimmer preparation-line preparation-line-wide" />
+            <span className="preparation-shimmer preparation-line preparation-line-short" />
+            <span className="preparation-shimmer preparation-line preparation-line-medium" />
+          </div>
+        </div>
+        <div className="ticket-card-perforation" aria-hidden="true"><span /></div>
+        <div className="ticket-card-footer"><span className="preparation-shimmer preparation-price" /></div>
+      </article>
+    );
+  }
+
   if (variant === "trending") {
     return (
-      <article className="trending-card snap-item" role="button" tabIndex={clone ? -1 : 0}
+      <article ref={ref} className="trending-card snap-item" role="button" tabIndex={clone ? -1 : 0}
         aria-hidden={clone} aria-label={"عرض تفاصيل " + event.title}
         onClick={open} onKeyDown={handleKeyDown}>
         <div className={"trending-card-media " + event.cover}>
@@ -41,7 +70,7 @@ export function EventCard({ event, variant, onOpen, clone = false }: EventCardPr
   }
 
   return (
-    <article className="event-list-card event-card-clickable ticket-style-card" role="button"
+    <article ref={ref} className="event-list-card event-card-clickable ticket-style-card" role="button"
       tabIndex={0} aria-label={"عرض تفاصيل " + event.title} onClick={open} onKeyDown={handleKeyDown}>
       <div className="event-list-main">
         <div className="event-list-thumb">
