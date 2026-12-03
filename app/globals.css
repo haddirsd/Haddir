@@ -12800,3 +12800,11 @@ html[data-theme="dark"] .app-shell .profile-save-error {
 @media(prefers-reduced-motion:reduce) {
   .preparation-shimmer { animation: none; }
 }
+
+.card-preparation-image-loader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
