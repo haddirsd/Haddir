@@ -12725,3 +12725,78 @@ html[data-theme="dark"] .app-shell .profile-save-error {
     }
   }
 }
+
+
+/* Near-viewport card preparation: reserve each card's layout and reveal its
+   content only after it is close enough to the visible area. */
+.card-preparation-skeleton {
+  pointer-events: none;
+  overflow: hidden;
+}
+.preparation-shimmer {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg,rgba(130,140,155,.10),rgba(130,140,155,.24),rgba(130,140,155,.10));
+  background-size: 200% 100%;
+  animation: haddir-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.preparation-trending-title {
+  position: absolute;
+  right: 18px;
+  bottom: 66px;
+  width: 58%;
+  height: 18px;
+}
+.preparation-trending-meta {
+  position: absolute;
+  right: 18px;
+  bottom: 34px;
+  width: 42%;
+  height: 11px;
+}
+.preparation-thumb {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+.preparation-list-copy {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+}
+.preparation-line {
+  height: 10px;
+}
+.preparation-line-wide { width: 88%; }
+.preparation-line-medium { width: 64%; }
+.preparation-line-short { width: 38%; }
+.preparation-price {
+  width: 58px;
+  height: 16px;
+}
+.admin-booking-preparation {
+  min-height: 300px;
+}
+.preparation-skeleton-copy {
+  display: grid;
+  gap: 9px;
+  min-width: 90px;
+}
+.preparation-status {
+  width: 86px;
+  height: 25px;
+  border-radius: 999px;
+}
+.preparation-booking-event {
+  height: 44px;
+  margin: 14px 0;
+  border-radius: 12px;
+}
+.preparation-admin-grid > div {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+}
+@media(prefers-reduced-motion:reduce) {
+  .preparation-shimmer { animation: none; }
+}
