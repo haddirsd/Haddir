@@ -12725,3 +12725,9 @@ html[data-theme="dark"] .app-shell .profile-save-error {
     }
   }
 }
+/* Temporary isolated rendering test: disable glass blur on affected scrolling cards only. */
+.trending-card,
+.admin-booking-card {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
