@@ -19,7 +19,20 @@ export async function createBooking(eventId: string, ticketTypeId: string, quant
   const { data, error } = await supabase.rpc("create_booking", { p_event_id: eventId, p_ticket_type_id: ticketTypeId, p_quantity: quantity });
   if (error) return { data: null, error };
   const result = Array.isArray(data) ? data[0] : data;
-  return { data: (result as BookingCreationResult | null) ?? null, error: null };
+  const booking = (result as BookingCreationResult | null) ?? null;
+
+  // Email delivery is best-effort and must never turn a successful booking into a failed one.
+  if (booking?.booking_id) {
+    void supabase.functions.invoke("send-booking-email", {
+      body: { booking_id: booking.booking_id, decision: "booking_received" },
+    }).then(({ error: emailError }) => {
+      if (emailError) console.warn("[booking] Booking-received email could not be sent:", emailError);
+    }).catch((emailError: unknown) => {
+      console.warn("[booking] Booking-received email request failed:", emailError);
+    });
+  }
+
+  return { data: booking, error: null };
 }
 
 export async function getBookingPaymentSubmission(bookingId: string): Promise<{ data: BookingPaymentSubmission | null; error: ServiceError }> {
