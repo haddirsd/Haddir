@@ -27,6 +27,7 @@ const users = [];
 const receiptPaths = [];
 const pageErrors = [];
 const consoleErrors = [];
+const failedResponses = [];
 let browser;
 let assignedEventCreated = false;
 let unassignedEventCreated = false;
@@ -261,6 +262,15 @@ try {
   page.on("console", (message) => {
     if (message.type() === "error") consoleErrors.push(message.text());
   });
+  page.on("response", (response) => {
+    if (response.status() >= 500) {
+      failedResponses.push({
+        url: response.url(),
+        status: response.status(),
+        body: response.text().catch(() => ""),
+      });
+    }
+  });
 
   const response = await page.goto(`${baseUrl}/admin`, { waitUntil: "domcontentloaded" });
   assert.equal(response?.status(), 200, "Admin workspace must return HTTP 200");
@@ -344,9 +354,37 @@ try {
   assert.match(rejectionNotifications[0].message, new RegExp(reason.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
 
   assert.deepEqual(pageErrors, [], `Admin browser page must not throw runtime errors: ${pageErrors.join("; ")}`);
-  assert.deepEqual(consoleErrors, [], `Admin browser page must not emit console errors: ${consoleErrors.join("; ")}`);
 
-  console.log("PASS: assigned supervisor Chromium UI sees only assigned-event payment submissions, opens the real private receipt, approves and issues a ticket, rejects with a required reason, and persists customer notifications and review state.");
+  const serverFailures = await Promise.all(failedResponses.map(async (failure) => ({
+    ...failure,
+    body: await failure.body,
+  })));
+  const deferredEmailResponses = serverFailures.filter((failure) =>
+    failure.status === 503 &&
+    new URL(failure.url).pathname.endsWith("/functions/v1/send-booking-email") &&
+    failure.body.includes("waiting_for_resend_setup")
+  );
+  assert.equal(
+    deferredEmailResponses.length,
+    2,
+    `Approval and rejection email requests must report only the documented deferred Resend setup response: ${JSON.stringify(serverFailures)}`,
+  );
+  assert.deepEqual(
+    serverFailures,
+    deferredEmailResponses,
+    `Admin browser must not receive unexpected HTTP 5xx responses: ${JSON.stringify(serverFailures)}`,
+  );
+  assert.equal(
+    consoleErrors.length,
+    2,
+    `Admin browser must report only the two expected deferred email 503 responses: ${consoleErrors.join("; ")}`,
+  );
+  assert.ok(
+    consoleErrors.every((message) => message.includes("status of 503 (Service Unavailable)")),
+    `Admin browser emitted an unexpected console error: ${consoleErrors.join("; ")}`,
+  );
+
+  console.log("PASS: assigned supervisor Chromium UI sees only assigned-event payment submissions, opens the real private receipt, approves and issues a ticket, rejects with a required reason, persists customer notifications and review state, and verifies deferred Resend email responses without masking other server failures.");
 } finally {
   if (browser) await browser.close();
   if (receiptPaths.length) await admin.storage.from("payment-receipts").remove(receiptPaths);
