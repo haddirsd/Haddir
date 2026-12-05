@@ -1,0 +1,49 @@
+name: Visual baseline
+
+on:
+  workflow_dispatch:
+    inputs:
+      event_url:
+        description: "Optional fixed public event URL (leave empty to open the first event on the homepage)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-baseline-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    name: Capture public pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.18.0
+
+      - name: Install pinned Playwright
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+
+      - name: Capture light and dark visual baselines
+        env:
+          EVENT_URL: ${{ inputs.event_url }}
+        run: node tests/visual/visual-baseline.mjs
+
+      - name: Upload visual baseline artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: haddir-visual-baseline-${{ github.run_number }}
+          path: artifacts/visual-baseline/
+          if-no-files-found: error
+          retention-days: 30
