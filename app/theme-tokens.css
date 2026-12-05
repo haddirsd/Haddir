@@ -9,7 +9,14 @@
   --line: rgba(45, 28, 112, 0.14);
   --surface: rgba(255, 255, 255, 0.88);
   --surface-soft: #efecff;
-  --green: #5d2fff;
+  --green: var(--haddir-accent);
+  --success: #16a34a;
+  --success-strong: #15803d;
+  --success-soft: rgba(22, 163, 74, 0.12);
+  --warning: #ffb020;
+  --warning-soft: rgba(255, 176, 32, 0.14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.12);
   --dark: #4920d6;
   --haddir-accent: #5d2fff;
   --haddir-accent-strong: #4920d6;
@@ -17,6 +24,15 @@
   --haddir-glass: rgba(255, 255, 255, 0.82);
   --haddir-shadow: 0 18px 50px rgba(29, 19, 93, 0.10);
   --haddir-glass-shadow: 0 10px 30px rgba(29, 19, 93, 0.08);
+  /* Semantic aliases consumed by existing components. */
+  --primary: var(--haddir-accent);
+  --accent: var(--haddir-gold);
+  --success-bright: var(--success-strong);
+  --text: var(--fg);
+  --text-2: var(--muted);
+  --card-bg: var(--surface);
+  --admin-brand: var(--haddir-accent);
+  --report-primary: var(--haddir-accent);
 }
 
 :root.theme-dark,
@@ -28,7 +44,14 @@ html[data-theme="dark"] {
   --line: rgba(235, 229, 255, 0.16);
   --surface: rgba(39, 29, 112, 0.92);
   --surface-soft: #291f70;
-  --green: #5d2fff;
+  --green: var(--haddir-accent);
+  --success: #4ade80;
+  --success-strong: #86efac;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --warning: #ffb020;
+  --warning-soft: rgba(255, 176, 32, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
   --dark: #4920d6;
   --haddir-accent: #5d2fff;
   --haddir-accent-strong: #4920d6;
