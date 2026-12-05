@@ -53,6 +53,7 @@ Deno.serve(async (req: Request) => {
   }
 
   const isBookingReceived = body.decision === "booking_received";
+  let profileRole: string | null = null;
   if (!isBookingReceived) {
     const { data: profile } = await admin
       .from("profiles")
@@ -60,7 +61,8 @@ Deno.serve(async (req: Request) => {
       .eq("id", authData.user.id)
       .maybeSingle();
 
-    if (!profile || !["owner", "admin", "supervisor"].includes(profile.role)) {
+    profileRole = profile?.role ?? null;
+    if (!profileRole || !["owner", "admin", "supervisor"].includes(profileRole)) {
       return json({ error: "Not allowed" }, 403);
     }
   }
@@ -89,6 +91,31 @@ Deno.serve(async (req: Request) => {
 
   if (queueError) return json({ error: "Could not load email queue" }, 500);
   if (!queued) return json({ sent: false, status: "no_matching_notification" }, 404);
+
+  // Supervisors may send decision emails only for their assigned event.
+  if (!isBookingReceived && profileRole === "supervisor") {
+    const { data: booking, error: bookingError } = await admin
+      .from("bookings")
+      .select("event_id")
+      .eq("id", body.booking_id)
+      .maybeSingle();
+
+    if (bookingError || !booking?.event_id) {
+      return json({ error: "Could not verify booking event" }, 500);
+    }
+
+    const { data: assignment, error: assignmentError } = await admin
+      .from("event_role_assignments")
+      .select("user_id")
+      .eq("user_id", authData.user.id)
+      .eq("event_id", booking.event_id)
+      .eq("assignment_role", "supervisor")
+      .maybeSingle();
+
+    if (assignmentError) return json({ error: "Could not verify supervisor assignment" }, 500);
+    if (!assignment) return json({ error: "Not allowed for this event" }, 403);
+  }
+
   if (queued.status === "sent") return json({ sent: true, status: "already_sent" });
 
   const { data: claimed, error: claimError } = await admin
