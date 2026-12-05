@@ -2598,7 +2598,7 @@ button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:3px sol
 .gatekeeper-manual-history,.gatekeeper-result{padding:15px!important;border-radius:18px!important}
 
 /* Remove residual violet/purple color cues from inherited components */
-[class*="purple"],[class*="violet"],[style*="#2c8da0"],[style*="#2e7482"]{--tw-text-opacity:1}
+[class*="purple"],[class*="violet"]{--tw-text-opacity:1}
 .text-purple-300,.text-purple-400,.text-violet-300,.text-violet-400{color:var(--green)!important}
 .bg-purple-500,.bg-violet-500{background:var(--green)!important}
 .border-purple-400,.border-violet-400{border-color:color-mix(in srgb,var(--green) 35%,var(--line))!important}
