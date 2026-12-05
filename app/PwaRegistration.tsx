@@ -206,7 +206,7 @@ export function PwaRegistration() {
             display: "flex", alignItems: "center", gap: 11,
             border: "1px solid color-mix(in srgb, var(--haddir-accent) 20%, transparent)", borderRadius: 17,
             background: "var(--surface)", color: "var(--fg)",
-            boxShadow: "0 12px 36px var(--haddir-shadow)",
+            boxShadow: "var(--haddir-shadow)",
             fontFamily: "var(--font-sans, sans-serif)",
           }}
         >
@@ -255,7 +255,7 @@ export function PwaRegistration() {
             display: "flex", alignItems: "center", gap: 12,
             border: "1px solid color-mix(in srgb, var(--haddir-accent) 22%, transparent)", borderRadius: 17,
             background: "var(--surface)", color: "var(--fg)",
-            boxShadow: "0 12px 36px var(--haddir-shadow)",
+            boxShadow: "var(--haddir-shadow)",
             fontFamily: "var(--font-sans, sans-serif)",
           }}
         >
