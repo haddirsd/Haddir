@@ -128,7 +128,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
               openGraph: {
                 type: "website",
                 locale: "ar_SD",
-                siteName: "حاضر | Haddir",
+                siteName: "حاضر | Haddir Tickets",
                 title,
                 description,
                 url,
@@ -197,8 +197,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     });
   }
 
-  const title = "حاضر | فعاليات السودان في مكان واحد";
-  const description = "اكتشف الفعاليات القادمة واحجز تذكرتك بسهولة مع حاضر.";
+  const title = "حاضر للتذاكر | فعاليات وحفلات السودان – Haddir Tickets";
+  const description = "حاضر (Haddir) منصة حاضر للتذاكر في السودان؛ اكتشف الحفلات والبازارات والمهرجانات والأمسيات الغنائية واحجز تذاكرك إلكترونياً بسهولة.";
   return {
     metadataBase,
     title,
@@ -207,7 +207,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     openGraph: {
       type: "website",
       locale: "ar_SD",
-      siteName: "حاضر | Haddir",
+      siteName: "حاضر | Haddir Tickets",
       title,
       description,
       url: metadataBase,
