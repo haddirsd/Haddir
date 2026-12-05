@@ -27,9 +27,7 @@
   /* Semantic aliases consumed by existing components. */
   --primary: var(--haddir-accent);
   --accent: var(--haddir-gold);
-  --success: #0b7f6c;
-  --success-bright: #14d3b4;
-  --danger: #ff5470;
+  --success-bright: var(--success-strong);
   --text: var(--fg);
   --text-2: var(--muted);
   --card-bg: var(--surface);
