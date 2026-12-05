@@ -4400,7 +4400,7 @@ html[data-theme="dark"] .tier-card.tier-selected{background:color-mix(in srgb, v
 
 
 /* Official Haddir identity */
-.brand-logo{display:block;width:112px;height:52px;object-fit:contain;flex:none}.brand{gap:9px}.brand-word{color:var(--fg);font-size:23px;font-weight:900;line-height:1;letter-spacing:0}.welcome-brand-logo{display:block;width:132px;height:88px;object-fit:contain;flex:none;filter:drop-shadow(0 8px 18px #21596418)}
+.brand-logo{display:block;width:112px;height:52px;object-fit:contain;flex:none}.brand{gap:9px}.brand-word{color:var(--fg);font-size:23px;font-weight:900;line-height:1;letter-spacing:0}.welcome-brand-logo{display:block;width:132px;height:88px;object-fit:contain;flex:none;filter:drop-shadow(0 8px 18px color-mix(in srgb, var(--haddir-accent) 9%, transparent))}
 
 
 /* Fixed ticket action dock: always visible, safe-area aware, and independent of scroll. */
@@ -7597,7 +7597,7 @@ html[data-theme="light"]{
   --muted:var(--text-2);
   --green:var(--primary);
   --dark:var(--haddir-accent-strong);
-  --line:rgba(91,46,255,.13);
+  --line:color-mix(in srgb, var(--haddir-accent) 13%, transparent);
   color-scheme:light;
 }
 html[data-theme="dark"],
@@ -7793,7 +7793,7 @@ html,body{background:var(--bg);color:var(--text)}
   --muted:var(--text-2);
   --green:var(--primary);
   --dark:var(--haddir-accent-strong);
-  --line:rgba(91,46,255,.13);
+  --line:color-mix(in srgb, var(--haddir-accent) 13%, transparent);
   --haddir-accent:var(--primary);
   --haddir-accent-strong:var(--haddir-accent-strong);
   --haddir-glass:rgba(255,255,255,.94);
@@ -7856,7 +7856,7 @@ html[data-theme="dark"]{
   --muted:var(--text-2);
   --green:var(--primary);
   --dark:var(--haddir-accent-strong);
-  --line:rgba(91,46,255,.13);
+  --line:color-mix(in srgb, var(--haddir-accent) 13%, transparent);
   --haddir-glass:rgba(255,255,255,.94);
   --surface-strong:#FFFFFF;
   --glass-bg:#FFFFFF;
