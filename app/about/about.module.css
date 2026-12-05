@@ -1,0 +1,280 @@
+ .page {
+  --about-bg: #f7f5ff;
+  --about-surface: #ffffff;
+  --about-text: #211a3d;
+  --about-muted: #716b86;
+  --about-line: #e9e4f5;
+  --about-primary: #5d2fff;
+  --about-primary-soft: #f0ebff;
+  min-height: 100vh;
+  padding: 24px 20px 32px;
+  background:
+    radial-gradient(ellipse at 12% 5%, rgba(93, 47, 255, .10), transparent 34%),
+    var(--about-bg);
+  color: var(--about-text);
+}
+
+.container {
+  width: min(100%, 820px);
+  margin-inline: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(36px, 8vh, 76px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--about-primary);
+  font-size: 20px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brandMark,
+.headingMark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #fff;
+  background: var(--about-primary);
+  font-weight: 800;
+}
+
+.brandMark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px 12px 12px 4px;
+  font-size: 20px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid var(--about-line);
+  border-radius: 12px;
+  color: var(--about-muted);
+  background: var(--about-surface);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+.backLink:hover {
+  color: var(--about-primary);
+  border-color: var(--about-primary);
+  transform: translateY(-1px);
+}
+
+.backLink span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.aboutCard {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid var(--about-line);
+  border-radius: 28px;
+  background: var(--about-surface);
+  box-shadow: 0 22px 70px rgba(47, 29, 102, .08);
+}
+
+.aboutCard::before {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ffb020, var(--about-primary));
+  content: "";
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--about-primary);
+  background: var(--about-primary-soft);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.eyebrowDot,
+.footerDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffb020;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 28px;
+}
+
+.headingMark {
+  width: 58px;
+  height: 58px;
+  border-radius: 19px 19px 19px 6px;
+  box-shadow: 0 9px 24px rgba(93, 47, 255, .22);
+  font-size: 30px;
+}
+
+.heading h1 {
+  margin: 0;
+  font-size: clamp(27px, 5vw, 38px);
+  font-weight: 800;
+  letter-spacing: -.7px;
+  line-height: 1.4;
+}
+
+.subtitle {
+  margin: 3px 0 0;
+  color: var(--about-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.divider {
+  height: 1px;
+  margin: 30px 0 24px;
+  background: var(--about-line);
+}
+
+.description {
+  margin: 0;
+  color: var(--about-text);
+  font-size: clamp(14px, 2vw, 16px);
+  line-height: 2.25;
+  white-space: pre-line;
+}
+
+.bottomLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--about-line);
+  color: var(--about-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.accentLine {
+  width: 25px;
+  height: 3px;
+  border-radius: 99px;
+  background: #ffb020;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+  color: var(--about-muted);
+  font-size: 10px;
+}
+
+.footerDot {
+  width: 4px;
+  height: 4px;
+  background: var(--about-primary);
+}
+
+:global(html[data-theme="dark"]) .page {
+  --about-bg: #1d135d;
+  --about-surface: #261c69;
+  --about-text: #f5f2ff;
+  --about-muted: #c0b9df;
+  --about-line: rgba(205, 192, 255, .18);
+  --about-primary: #a995ff;
+  --about-primary-soft: rgba(169, 149, 255, .14);
+  background:
+    radial-gradient(ellipse at 12% 5%, rgba(169, 149, 255, .13), transparent 34%),
+    var(--about-bg);
+}
+
+:global(html[data-theme="dark"]) .brandMark,
+:global(html[data-theme="dark"]) .headingMark {
+  color: #fff;
+  background: #5d2fff;
+}
+
+:global(html[data-theme="dark"]) .aboutCard {
+  box-shadow: 0 24px 70px rgba(5, 2, 28, .24);
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding: 16px 14px 26px;
+  }
+
+  .header {
+    margin-bottom: 34px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .brandMark {
+    width: 33px;
+    height: 33px;
+  }
+
+  .backLink {
+    min-height: 38px;
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
+  .aboutCard {
+    padding: 25px 20px;
+    border-radius: 22px;
+  }
+
+  .heading {
+    gap: 13px;
+    margin-top: 23px;
+  }
+
+  .headingMark {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px 16px 16px 5px;
+    font-size: 26px;
+  }
+
+  .divider {
+    margin: 24px 0 19px;
+  }
+
+  .description {
+    line-height: 2.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backLink {
+    transition: none;
+  }
+}
