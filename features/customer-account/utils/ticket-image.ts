@@ -11,13 +11,15 @@ export async function downloadTicketAsImage(
   canvas.height = 1280;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas context unavailable");
+  const themeColor = (name: string, fallback: string) =>
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
   await document.fonts.ready;
-  ctx.fillStyle = "#eef6f9";
+  ctx.fillStyle = themeColor("--bg", "#f8f7ff");
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#fff";
+  ctx.fillStyle = themeColor("--surface", "#ffffff");
   ctx.fillRect(48, 40, 984, 1200);
-  ctx.strokeStyle = "#d8ecf3";
+  ctx.strokeStyle = themeColor("--line", "rgba(45, 28, 112, 0.14)");
   ctx.lineWidth = 3;
   ctx.strokeRect(48, 40, 984, 1200);
 
@@ -33,10 +35,10 @@ export async function downloadTicketAsImage(
   ctx.direction = "rtl";
   ctx.textAlign = "right";
   const right = 950;
-  ctx.fillStyle = "#52707a";
+  ctx.fillStyle = themeColor("--muted", "#77718e");
   ctx.font = "26px 'IBM Plex Sans Arabic',Arial";
   ctx.fillText("تذكرة دخول إلكترونية", right, 168);
-  ctx.strokeStyle = "#b9d9e2";
+  ctx.strokeStyle = themeColor("--line", "rgba(45, 28, 112, 0.14)");
   ctx.setLineDash([10, 9]);
   ctx.beginPath();
   ctx.moveTo(100, 198);
@@ -44,10 +46,10 @@ export async function downloadTicketAsImage(
   ctx.stroke();
   ctx.setLineDash([]);
 
-  ctx.fillStyle = "#52707a";
+  ctx.fillStyle = themeColor("--muted", "#77718e");
   ctx.font = "24px 'IBM Plex Sans Arabic',Arial";
   ctx.fillText("الفعالية", right, 250);
-  ctx.fillStyle = "#082028";
+  ctx.fillStyle = themeColor("--fg", "#211b3a");
   ctx.font = "bold 42px 'IBM Plex Sans Arabic',Arial";
   const eventTitle = String(ticket.events?.title || "فعالية");
   ctx.fillText(eventTitle.length > 38 ? eventTitle.slice(0, 38) + "…" : eventTitle, right, 310);
@@ -55,10 +57,10 @@ export async function downloadTicketAsImage(
   const drawMeta = (label: string, value: string, x: number, y: number, width: number) => {
     ctx.textAlign = "right";
     ctx.direction = "rtl";
-    ctx.fillStyle = "#71858b";
+    ctx.fillStyle = themeColor("--muted", "#77718e");
     ctx.font = "22px 'IBM Plex Sans Arabic',Arial";
     ctx.fillText(label, x, y);
-    ctx.fillStyle = "#15343c";
+    ctx.fillStyle = themeColor("--fg", "#211b3a");
     ctx.font = "bold 25px 'IBM Plex Sans Arabic',Arial";
     const safeValue = value.length > 27 ? value.slice(0, 27) + "…" : value;
     ctx.fillText(safeValue, x, y + 39, width);
@@ -80,7 +82,7 @@ export async function downloadTicketAsImage(
   );
   drawMeta("عدد الأشخاص", String(ticket.booking_items?.quantity || 1) + " أشخاص", 950, 590, 380);
 
-  ctx.strokeStyle = "#d8ecf3";
+  ctx.strokeStyle = themeColor("--line", "rgba(45, 28, 112, 0.14)");
   ctx.setLineDash([10, 9]);
   ctx.beginPath();
   ctx.moveTo(100, 650);
@@ -104,15 +106,15 @@ export async function downloadTicketAsImage(
 
   ctx.textAlign = "center";
   ctx.direction = "rtl";
-  ctx.fillStyle = "#71858b";
+  ctx.fillStyle = themeColor("--muted", "#77718e");
   ctx.font = "22px 'IBM Plex Sans Arabic',Arial";
   ctx.fillText("امسح الرمز للتحقق من التذكرة", 540, 1025);
-  ctx.fillStyle = "#075985";
+  ctx.fillStyle = themeColor("--haddir-accent", "#5d2fff");
   ctx.font = "bold 46px 'IBM Plex Sans Arabic',Arial";
   ctx.fillText(String(ticket.ticket_code || ""), 540, 1090);
-  ctx.fillStyle = "#f1f8fa";
+  ctx.fillStyle = themeColor("--surface-soft", "#efecff");
   ctx.fillRect(48, 1120, 984, 120);
-  ctx.fillStyle = "#276d7b";
+  ctx.fillStyle = themeColor("--haddir-accent-strong", "#4920d6");
   ctx.font = "bold 23px 'IBM Plex Sans Arabic',Arial";
   ctx.fillText("احتفظ بالتذكرة وأبرزها عند الدخول", 540, 1188);
 

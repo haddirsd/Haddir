@@ -62,7 +62,7 @@ export default function AdminBroadcastNotifications() {
   return (
     <section className="admin-broadcast-panel" aria-labelledby="admin-broadcast-title">
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
-        <span style={{ width: 42, height: 42, display: "grid", placeItems: "center", borderRadius: 13, background: "rgba(35,126,142,.11)", color: "#237e8e" }}>
+        <span style={{ width: 42, height: 42, display: "grid", placeItems: "center", borderRadius: 13, background: "var(--surface-soft)", color: "var(--haddir-accent)" }}>
           <Megaphone size={21} />
         </span>
         <div>
@@ -120,7 +120,7 @@ export default function AdminBroadcastNotifications() {
       </div>
 
       {feedback && <div className={"admin-broadcast-feedback " + feedback.type} role="status">{feedback.text}</div>}
-      {confirming && <p style={{ marginTop: 12, color: "#a56a24" }}>تأكيد أخير: سيتم إرسال العنوان والتفاصيل إلى جميع حسابات حاضر.</p>}
+      {confirming && <p style={{ marginTop: 12, color: "var(--haddir-gold)" }}>تأكيد أخير: سيتم إرسال العنوان والتفاصيل إلى جميع حسابات حاضر.</p>}
     </section>
   );
 }
