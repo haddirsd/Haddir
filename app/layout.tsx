@@ -21,7 +21,8 @@ const structuredData = [
     "@type": "Organization",
     "@id": organizationId,
     name: "حاضر",
-    alternateName: "Haddir",
+    alternateName: ["Haddir", "منصة حاضر للتذاكر", "Haddir Ticket", "Haddir Tickets"],
+    description: "حاضر منصة متخصصة في اكتشاف الفعاليات وحجز التذاكر إلكترونياً في السودان.",
     url: siteUrl,
     logo: new URL("/icons/icon-512-brand.svg", siteUrl).toString(),
   },
@@ -29,8 +30,9 @@ const structuredData = [
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": new URL("/#website", siteUrl).toString(),
-    name: "حاضر | فعاليات السودان في مكان واحد",
-    alternateName: "Haddir",
+    name: "حاضر للتذاكر | فعاليات السودان",
+    alternateName: ["Haddir", "Haddir Ticket", "Haddir Tickets"],
+    description: "منصة حاضر للتذاكر لاكتشاف الحفلات والبازارات والمهرجانات والأمسيات الغنائية والفعاليات في مدن السودان وحجز التذاكر إلكترونياً.",
     url: siteUrl,
     inLanguage: "ar-SD",
     publisher: { "@id": organizationId },
@@ -39,8 +41,8 @@ const structuredData = [
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "حاضر | فعاليات السودان في مكان واحد",
-  description: "اكتشف الفعاليات القادمة واحجز تذكرتك بسهولة مع حاضر.",
+  title: "حاضر للتذاكر | فعاليات وحفلات السودان – Haddir Tickets",
+  description: "حاضر (Haddir) منصة حاضر للتذاكر في السودان؛ اكتشف الحفلات والبازارات والمهرجانات والأمسيات الغنائية واحجز تذاكرك إلكترونياً بسهولة.",
   appleWebApp: {
     capable: true,
     title: "حاضر",
@@ -50,8 +52,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_SD",
     siteName: "حاضر",
-    title: "حاضر | فعاليات السودان في مكان واحد",
-    description: "اكتشف الفعاليات القادمة واحجز تذكرتك بسهولة مع حاضر.",
+    title: "حاضر للتذاكر | فعاليات وحفلات السودان – Haddir Tickets",
+    description: "حاضر (Haddir) منصة حاضر للتذاكر في السودان؛ اكتشف الحفلات والبازارات والمهرجانات والأمسيات الغنائية واحجز تذاكرك إلكترونياً بسهولة.",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "حاضر" }],
   },
   twitter: {
