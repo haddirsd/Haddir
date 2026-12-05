@@ -7,9 +7,6 @@
    ========================================================================== */
 
 :root {
-  --surface: #ffffff;
-  --surface-soft: #f3fafb;
-  --haddir-glass-shadow: 0 10px 30px rgba(21, 42, 46, 0.06);
   --desk-max: 1160px;
   --desk-gutter: 28px;
   --desk-radius: 18px;
