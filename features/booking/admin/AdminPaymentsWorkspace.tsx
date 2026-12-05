@@ -47,8 +47,10 @@ export default function AdminPaymentsWorkspace() {
       if (result.error) { setActionError("تعذرت مراجعة إثبات الدفع: " + result.error); return; }
       setRejectionReasons(current => { const next = { ...current }; delete next[row.id]; return next; });
       setActionMessage(decision === "approve"
-        ? "تم اعتماد الدفع وإصدار " + Number(result.data?.ticketsCreated || 0) + " تذكرة. وصل إشعار القبول للعميل داخل التطبيق."
-        : "تم رفض إثبات الدفع وإرسال السبب للعميل داخل التطبيق.");
+        ? "تم اعتماد الدفع وإصدار " + Number(result.data?.ticketsCreated || 0) + " تذكرة. " + (result.emailError ? "وصل إشعار القبول داخل التطبيق، لكن تعذر إرسال البريد الإلكتروني: " + result.emailError : "وصل إشعار القبول داخل التطبيق وتم إرسال البريد الإلكتروني للعميل.")
+        : (result.emailError
+          ? "تم رفض إثبات الدفع وإرسال السبب داخل التطبيق، لكن تعذر إرسال البريد الإلكتروني: " + result.emailError
+          : "تم رفض إثبات الدفع وإرسال السبب للعميل داخل التطبيق والبريد الإلكتروني."));
       await refresh();
       const eventResult = await listAdminPaymentEvents();
       if (!eventResult.error) setEventFilters(eventResult.events);
