@@ -37,3 +37,29 @@ html[data-theme="dark"] {
   --haddir-shadow: 0 20px 60px rgba(8, 4, 35, 0.32);
   --haddir-glass-shadow: 0 14px 42px rgba(8, 4, 35, 0.28);
 }
+
+
+/* The previous stylesheet contains late hardcoded cyan canvases.
+   Keep page-level canvases tied to the same semantic tokens. */
+html body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+html[data-theme="dark"] body,
+html.theme-dark body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+html[data-theme="dark"] .app-shell,
+html[data-theme="dark"] .admin-shell,
+html[data-theme="dark"] .admin-loading,
+html[data-theme="dark"] .admin-denied,
+html.theme-dark .app-shell,
+html.theme-dark .admin-shell,
+html.theme-dark .admin-loading,
+html.theme-dark .admin-denied {
+  background: var(--bg);
+  color: var(--fg);
+}
