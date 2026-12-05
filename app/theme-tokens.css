@@ -1,0 +1,39 @@
+/* Haddir design tokens — single source for application theme colors.
+   Keep component styles semantic: consume these variables instead of hardcoded brand colors. */
+
+:root {
+  color-scheme: light;
+  --bg: #f8f7ff;
+  --fg: #211b3a;
+  --muted: #77718e;
+  --line: rgba(45, 28, 112, 0.14);
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-soft: #efecff;
+  --green: #5d2fff;
+  --dark: #4920d6;
+  --haddir-accent: #5d2fff;
+  --haddir-accent-strong: #4920d6;
+  --haddir-gold: #ffb020;
+  --haddir-glass: rgba(255, 255, 255, 0.82);
+  --haddir-shadow: 0 18px 50px rgba(29, 19, 93, 0.10);
+  --haddir-glass-shadow: 0 10px 30px rgba(29, 19, 93, 0.08);
+}
+
+:root.theme-dark,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1d135d;
+  --fg: #f7f4ff;
+  --muted: #c2b9e8;
+  --line: rgba(235, 229, 255, 0.16);
+  --surface: rgba(39, 29, 112, 0.92);
+  --surface-soft: #291f70;
+  --green: #5d2fff;
+  --dark: #4920d6;
+  --haddir-accent: #5d2fff;
+  --haddir-accent-strong: #4920d6;
+  --haddir-gold: #ffb020;
+  --haddir-glass: rgba(29, 19, 93, 0.88);
+  --haddir-shadow: 0 20px 60px rgba(8, 4, 35, 0.32);
+  --haddir-glass-shadow: 0 14px 42px rgba(8, 4, 35, 0.28);
+}
