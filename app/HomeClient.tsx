@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import type { ReactNode } from "react";
 import { AppShell } from "../components/layout/AppShell";
 import { AppHeader } from "../components/layout/AppHeader";
 import { AppOverlays } from "../components/layout/AppOverlays";
@@ -22,7 +21,7 @@ import { useAppNavigation } from "../components/layout/hooks/useAppNavigation";
 import { useAppTheme } from "../components/layout/hooks/useAppTheme";
 import { GatekeeperPage } from "../features/gatekeeper/GatekeeperPage";
 import { OrganizerTermsConsent } from "../features/legal/OrganizerTermsConsent";
-export default function Home({ homeAboutSection }: { homeAboutSection?: ReactNode }){
+export default function Home(){
  const [deletingAccount,setDeletingAccount]=useState(false);
  const [searchQuery,setSearchQuery]=useState("");
  const [notificationFilter,setNotificationFilter]=useState<"unread"|"read">("unread");
@@ -95,7 +94,6 @@ export default function Home({ homeAboutSection }: { homeAboutSection?: ReactNod
   onRequireLogin={()=>setBookingGate("login")}
   onRequirePhone={()=>setBookingGate("phone")}
   onGoNotifications={()=>go("notifications")}
-  homeAboutSection={homeAboutSection}
  />
  {!isGatekeeperPage&&activeTab==="tickets"&&<TicketWorkspace
   loading={accountDataLoading}
