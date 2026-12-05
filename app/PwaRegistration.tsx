@@ -182,7 +182,7 @@ export function PwaRegistration() {
         <aside dir="rtl" role="status" aria-live="polite" style={{
           position: "fixed", zIndex: 10001, top: "calc(12px + env(safe-area-inset-top))",
           insetInline: 12, maxWidth: 360, marginInline: "auto", padding: 12,
-          border: "1px solid #5B2EFF", borderRadius: 12, background: "#fff", color: "#171717",
+          border: "1px solid var(--haddir-accent)", borderRadius: 12, background: "var(--surface)", color: "var(--fg)",
           boxShadow: "0 8px 28px rgba(0,0,0,.2)", fontFamily: "sans-serif", fontSize: 13,
         }}>
           <strong style={{ display: "block", marginBottom: 7 }}>فحص وضع تثبيت حاضر</strong>
@@ -190,7 +190,7 @@ export function PwaRegistration() {
           <div>navigator.standalone: <b>{pwaDiagnostic.standalone}</b></div>
           <button type="button" onClick={() => setShowPwaDiagnostic(false)} style={{
             marginTop: 8, border: 0, borderRadius: 7, padding: "6px 10px",
-            background: "#5B2EFF", color: "#fff", font: "inherit",
+            background: "var(--haddir-accent)", color: "#fff", font: "inherit",
           }}>إغلاق</button>
         </aside>
       )}
@@ -204,16 +204,16 @@ export function PwaRegistration() {
             bottom: "calc(158px + env(safe-area-inset-bottom))",
             maxWidth: 520, marginInline: "auto", padding: 14,
             display: "flex", alignItems: "center", gap: 11,
-            border: "1px solid rgba(91,46,255,.2)", borderRadius: 17,
-            background: "var(--surface, #fff)", color: "var(--fg, #18343a)",
-            boxShadow: "0 12px 36px rgba(12,48,57,.18)",
+            border: "1px solid color-mix(in srgb, var(--haddir-accent) 20%, transparent)", borderRadius: 17,
+            background: "var(--surface)", color: "var(--fg)",
+            boxShadow: "0 12px 36px var(--haddir-shadow)",
             fontFamily: "var(--font-sans, sans-serif)",
           }}
         >
           <span aria-hidden="true" style={{
             display: "grid", placeItems: "center", flex: "0 0 40px",
             width: 40, height: 40, borderRadius: 12,
-            background: "rgba(91,46,255,.11)", color: "#5B2EFF", fontSize: 21,
+            background: "color-mix(in srgb, var(--haddir-accent) 11%, transparent)", color: "var(--haddir-accent)", fontSize: 21,
           }}>↥</span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <strong style={{ display: "block", fontSize: 13 }}>ثبّت حاضر على جهازك</strong>
@@ -226,13 +226,13 @@ export function PwaRegistration() {
           {installPrompt ? (
             <button type="button" onClick={installApp} disabled={installingApp} style={{
               flex: "0 0 auto", border: 0, borderRadius: 10, padding: "10px 13px",
-              background: "#5B2EFF", color: "#fff", font: "inherit",
+              background: "var(--haddir-accent)", color: "#fff", font: "inherit",
               fontSize: 11, fontWeight: 800, opacity: installingApp ? .65 : 1,
             }}>{installingApp ? "لحظة..." : "تثبيت"}</button>
           ) : (
             <button type="button" onClick={() => setShowIosInstallHelp(false)} style={{
               flex: "0 0 auto", border: 0, borderRadius: 10, padding: "9px 11px",
-              background: "rgba(91,46,255,.1)", color: "#5B2EFF", font: "inherit",
+              background: "color-mix(in srgb, var(--haddir-accent) 10%, transparent)", color: "var(--haddir-accent)", font: "inherit",
               fontSize: 11, fontWeight: 800,
             }}>حسناً</button>
           )}
@@ -253,16 +253,16 @@ export function PwaRegistration() {
             bottom: "calc(86px + env(safe-area-inset-bottom))",
             maxWidth: 520, marginInline: "auto", padding: 15,
             display: "flex", alignItems: "center", gap: 12,
-            border: "1px solid rgba(91,46,255,.22)", borderRadius: 17,
-            background: "var(--surface, #fff)", color: "var(--fg, #18343a)",
-            boxShadow: "0 12px 36px rgba(12,48,57,.2)",
+            border: "1px solid color-mix(in srgb, var(--haddir-accent) 22%, transparent)", borderRadius: 17,
+            background: "var(--surface)", color: "var(--fg)",
+            boxShadow: "0 12px 36px var(--haddir-shadow)",
             fontFamily: "var(--font-sans, sans-serif)",
           }}
         >
           <span aria-hidden="true" style={{
             display: "grid", placeItems: "center", flex: "0 0 38px",
             width: 38, height: 38, borderRadius: 12,
-            background: "rgba(91,46,255,.11)", color: "#5B2EFF", fontSize: 20,
+            background: "color-mix(in srgb, var(--haddir-accent) 11%, transparent)", color: "var(--haddir-accent)", fontSize: 20,
           }}>↻</span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <strong style={{ display: "block", fontSize: 13 }}>تحديث جديد لحاضر جاهز</strong>
@@ -272,7 +272,7 @@ export function PwaRegistration() {
           </div>
           <button type="button" onClick={applyUpdate} disabled={installingUpdate} style={{
             flex: "0 0 auto", border: 0, borderRadius: 10, padding: "10px 13px",
-            background: "#5B2EFF", color: "#fff", font: "inherit",
+            background: "var(--haddir-accent)", color: "#fff", font: "inherit",
             fontSize: 11, fontWeight: 800, opacity: installingUpdate ? .65 : 1,
           }}>{installingUpdate ? "جارٍ التحديث..." : "حدّث الآن"}</button>
           <button type="button" aria-label="لاحقاً" onClick={() => setUpdateReady(false)} style={{
