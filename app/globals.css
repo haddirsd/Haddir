@@ -3622,7 +3622,7 @@ button:focus-visible,[role=button]:focus-visible,a:focus-visible{
   color:#03151b!important;background:linear-gradient(135deg,#7dd3fc,#0284c7)!important;
   box-shadow:0 8px 22px rgba(2,132,199,.2);
 }
-.theme-dark.admin-shell .admin-sidebar nav button.active{color:#03151b!important}
+.theme-dark.admin-shell .admin-sidebar nav button.active{color:#fff!important}
 .admin-panel{padding:clamp(14px,2vw,22px)!important;border-radius:22px!important}
 .admin-panel-head h3,.admin-event-card-title h4,.admin-booking-card-head h4,
 .admin-payment-card-head h4,.admin-welcome h2,.admin-stats-heading{color:var(--fg)!important;font-weight:900}
@@ -4611,7 +4611,7 @@ body {
 .admin-mini-profile .admin-mini-avatar{overflow:hidden;width:37px;height:37px;border-radius:50%;background:#eaf7fa;color:#2c8da0}
 .admin-mini-avatar img,.admin-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .admin-avatar{overflow:hidden}
-.theme-dark .admin-brand{color:#d7f1f5}
+.theme-dark .admin-brand{color:var(--haddir-accent)}
 .theme-dark .admin-mini-profile{border-top-color:#254047}
 .theme-dark .admin-mini-avatar{background:#1b3941;color:#a7e2eb}
 
