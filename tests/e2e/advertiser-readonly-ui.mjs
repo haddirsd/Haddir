@@ -138,34 +138,6 @@ try {
   assert.equal(rpcResult.ticket_types.length, 1);
   assert.equal(rpcResult.ticket_types[0].id, ownTicketTypeId);
 
-  const unauthorizedUpdate = await advertiser.client
-    .from("events").update({ title: "Unauthorized advertiser edit" })
-    .eq("id", ownEventId).select("id");
-  assert.equal(unauthorizedUpdate.error, null,
-    "RLS may safely return zero updated rows without exposing an error");
-  assert.equal(unauthorizedUpdate.data?.length || 0, 0,
-    "Advertiser must not be able to update its assigned event");
-
-  const unchangedEvent = await dataOrThrow(
-    await admin.from("events").select("title").eq("id", ownEventId).single(),
-    "Verify advertiser cannot change event data",
-  );
-  assert.equal(unchangedEvent.title, ownTitle);
-
-  const unauthorizedTicketUpdate = await advertiser.client
-    .from("ticket_types").update({ price: 1 }).eq("id", ownTicketTypeId).select("id");
-  assert.equal(unauthorizedTicketUpdate.error, null);
-  assert.equal(unauthorizedTicketUpdate.data?.length || 0, 0,
-    "Advertiser must not be able to change ticket prices or inventory");
-
-  const unchangedTicket = await dataOrThrow(
-    await admin.from("ticket_types").select("price,quantity_total")
-      .eq("id", ownTicketTypeId).single(),
-    "Verify advertiser cannot change ticket data",
-  );
-  assert.equal(Number(unchangedTicket.price), 250);
-  assert.equal(unchangedTicket.quantity_total, 20);
-
   browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -182,9 +154,65 @@ try {
   );
 
   const page = await context.newPage();
+  const expectedDeniedResponses = { events: [], ticket_types: [] };
+  const httpErrors = [];
+  const responseChecks = [];
   page.on("pageerror", (error) => pageErrors.push(error.stack || error.message));
   page.on("console", (message) => {
     if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  page.on("requestfailed", (request) => {
+    const method = request.method().toUpperCase();
+    const failure = request.failure()?.errorText || "unknown error";
+    let requestUrl;
+    try {
+      requestUrl = new URL(request.url());
+    } catch {
+      requestUrl = null;
+    }
+    const isAbortedRead = failure === "net::ERR_ABORTED"
+      && ["GET", "HEAD"].includes(method)
+      && requestUrl?.pathname.startsWith("/rest/v1/");
+    if (isAbortedRead) return;
+    httpErrors.push(`Network request failed: ${method} ${request.url()} — ${failure}`);
+  });
+  page.on("response", (response) => {
+    if (response.status() < 400) return;
+    const check = (async () => {
+      const request = response.request();
+      const requestUrl = new URL(response.url());
+      let payload = null;
+      try {
+        payload = await response.json();
+      } catch {
+        // Non-JSON error responses are unexpected and remain failures.
+      }
+      const expectedTable = requestUrl.pathname === "/rest/v1/events"
+        ? "events"
+        : requestUrl.pathname === "/rest/v1/ticket_types"
+          ? "ticket_types"
+          : null;
+      const expectedId = expectedTable === "events" ? ownEventId
+        : expectedTable === "ticket_types" ? ownTicketTypeId
+          : null;
+      const isExpectedDenial = request.method() === "PATCH"
+        && expectedTable !== null
+        && requestUrl.searchParams.get("id") === `eq.${expectedId}`
+        && [401, 403].includes(response.status())
+        && payload?.code === "42501";
+      if (isExpectedDenial) {
+        expectedDeniedResponses[expectedTable].push({
+          status: response.status(),
+          code: payload.code,
+          method: request.method(),
+          path: requestUrl.pathname,
+          idFilter: requestUrl.searchParams.get("id"),
+        });
+      } else {
+        httpErrors.push(`Unexpected HTTP ${response.status()} ${request.method()} ${requestUrl.pathname}: ${JSON.stringify(payload)}`);
+      }
+    })();
+    responseChecks.push(check);
   });
 
   const response = await page.goto(
@@ -195,6 +223,77 @@ try {
   await page.getByRole("button", { name: /تفاصيل الفعالية/ }).waitFor({ timeout: 15000 });
   await page.getByRole("button", { name: /تفاصيل الفعالية/ }).click();
   await page.getByRole("heading", { name: "إحصائيات فعاليتك" }).waitFor({ timeout: 15000 });
+
+  const deniedEventUpdate = await page.evaluate(async ({ supabaseUrl, anonKey, accessToken, eventId }) => {
+    const response = await fetch(`${supabaseUrl}/rest/v1/events?id=eq.${encodeURIComponent(eventId)}`, {
+      method: "PATCH",
+      headers: {
+        apikey: anonKey,
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+        Prefer: "return=representation",
+      },
+      body: JSON.stringify({ title: "Unauthorized advertiser edit" }),
+    });
+    const payload = await response.json().catch(() => null);
+    return { status: response.status, code: payload?.code ?? null, message: payload?.message ?? null };
+  }, {
+    supabaseUrl: url,
+    anonKey,
+    accessToken: advertiser.session.access_token,
+    eventId: ownEventId,
+  });
+  assert.ok([401, 403].includes(deniedEventUpdate.status),
+    `Direct advertiser event update must be rejected with HTTP 401/403, received ${deniedEventUpdate.status}`);
+  assert.equal(deniedEventUpdate.code, "42501",
+    `Direct advertiser event update must fail with PostgreSQL privilege code 42501: ${deniedEventUpdate.message}`);
+
+  const deniedTicketUpdate = await page.evaluate(async ({ supabaseUrl, anonKey, accessToken, ticketTypeId }) => {
+    const response = await fetch(`${supabaseUrl}/rest/v1/ticket_types?id=eq.${encodeURIComponent(ticketTypeId)}`, {
+      method: "PATCH",
+      headers: {
+        apikey: anonKey,
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+        Prefer: "return=representation",
+      },
+      body: JSON.stringify({ price: 1 }),
+    });
+    const payload = await response.json().catch(() => null);
+    return { status: response.status, code: payload?.code ?? null, message: payload?.message ?? null };
+  }, {
+    supabaseUrl: url,
+    anonKey,
+    accessToken: advertiser.session.access_token,
+    ticketTypeId: ownTicketTypeId,
+  });
+  assert.ok([401, 403].includes(deniedTicketUpdate.status),
+    `Direct advertiser ticket_types update must be rejected with HTTP 401/403, received ${deniedTicketUpdate.status}`);
+  assert.equal(deniedTicketUpdate.code, "42501",
+    `Direct advertiser ticket_types update must fail with PostgreSQL privilege code 42501: ${deniedTicketUpdate.message}`);
+
+  await Promise.all(responseChecks);
+  assert.equal(expectedDeniedResponses.events.length, 1,
+    `Exactly one expected events 42501 denial must be observed: ${JSON.stringify(expectedDeniedResponses.events)}`);
+  assert.equal(expectedDeniedResponses.ticket_types.length, 1,
+    `Exactly one expected ticket_types 42501 denial must be observed: ${JSON.stringify(expectedDeniedResponses.ticket_types)}`);
+  assert.deepEqual(httpErrors, [],
+    `Only the two explicitly expected PostgREST 42501 denials are permitted: ${httpErrors.join("; ")}`);
+
+  const unchangedEvent = await dataOrThrow(
+    await admin.from("events").select("title").eq("id", ownEventId).single(),
+    "Verify advertiser cannot change event data",
+  );
+  assert.equal(unchangedEvent.title, ownTitle);
+
+  const unchangedTicket = await dataOrThrow(
+    await admin.from("ticket_types").select("price,quantity_total")
+      .eq("id", ownTicketTypeId).single(),
+    "Verify advertiser cannot change ticket data",
+  );
+  assert.equal(Number(unchangedTicket.price), 250);
+  assert.equal(unchangedTicket.quantity_total, 20);
+
   await page.getByText(ownTitle, { exact: true }).waitFor({ timeout: 15000 });
   await page.getByText("فئة المعلن المخصصة", { exact: true }).waitFor();
   assert.equal(await page.getByText(otherTitle, { exact: true }).count(), 0,
@@ -205,12 +304,15 @@ try {
   assert.equal(await advertiserPanel.getByRole("button", { name: /حفظ|تعديل|إضافة|حذف/ }).count(), 0,
     "Advertiser statistics workspace must not expose editing controls");
 
+  await Promise.all(responseChecks);
+  assert.deepEqual(httpErrors, [],
+    `Unexpected HTTP or network failures occurred: ${httpErrors.join("; ")}`);
   assert.deepEqual(pageErrors, [],
     `Advertiser browser page must not throw runtime errors: ${pageErrors.join("; ")}`);
   assert.deepEqual(consoleErrors, [],
     `Advertiser browser page must not emit console errors: ${consoleErrors.join("; ")}`);
 
-  console.log("PASS: assigned advertiser Chromium UI shows only its assigned event and ticket category; scoped statistics RPC excludes other events; event and ticket inventory updates are denied; dashboard remains read-only.");
+  console.log("PASS: assigned advertiser Chromium UI shows only its assigned event and ticket category; both direct write attempts are rejected exactly once with PostgREST 42501; stored event title and ticket price remain unchanged; no other HTTP, network, page, or console errors occur.");
 } finally {
   if (browser) await browser.close();
   if (ownEventCreated) await admin.from("events").delete().eq("id", ownEventId);

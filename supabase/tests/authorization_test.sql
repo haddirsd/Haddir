@@ -1,6 +1,6 @@
 begin;
 
-select plan(42);
+select plan(52);
 
 -- Isolated identities for every platform role.
 insert into auth.users (
@@ -14,7 +14,8 @@ insert into auth.users (
 ('13000000-0000-4000-8000-000000000005','authenticated','authenticated','auth-advertiser@example.com','',now(),'{"provider":"email","providers":["email"]}','{"full_name":"Authorization Advertiser"}',now(),now(),'0913000005'),
 ('13000000-0000-4000-8000-000000000006','authenticated','authenticated','auth-admin@example.com','',now(),'{"provider":"email","providers":["email"]}','{"full_name":"Authorization Admin"}',now(),now(),'0913000006'),
 ('13000000-0000-4000-8000-000000000007','authenticated','authenticated','auth-owner@example.com','',now(),'{"provider":"email","providers":["email"]}','{"full_name":"Authorization Owner"}',now(),now(),'0913000007'),
-('13000000-0000-4000-8000-000000000008','authenticated','authenticated','auth-target@example.com','',now(),'{"provider":"email","providers":["email"]}','{"full_name":"Authorization Target"}',now(),now(),'0913000008');
+('13000000-0000-4000-8000-000000000008','authenticated','authenticated','auth-target@example.com','',now(),'{"provider":"email","providers":["email"]}','{"full_name":"Authorization Target"}',now(),now(),'0913000008'),
+('13000000-0000-4000-8000-000000000009','authenticated','authenticated','auth-organizer@example.com','',now(),'{"provider":"email","providers":["email"]}','{"full_name":"Authorization Organizer"}',now(),now(),'0913000009');
 
 insert into public.profiles(id,full_name,phone,role) values
 ('13000000-0000-4000-8000-000000000001','Authorization Customer','0913000001','customer'),
@@ -24,7 +25,8 @@ insert into public.profiles(id,full_name,phone,role) values
 ('13000000-0000-4000-8000-000000000005','Authorization Advertiser','0913000005','advertiser'),
 ('13000000-0000-4000-8000-000000000006','Authorization Admin','0913000006','admin'),
 ('13000000-0000-4000-8000-000000000007','Authorization Owner','0913000007','owner'),
-('13000000-0000-4000-8000-000000000008','Authorization Target','0913000008','customer')
+('13000000-0000-4000-8000-000000000008','Authorization Target','0913000008','customer'),
+('13000000-0000-4000-8000-000000000009','Authorization Organizer','0913000009','organizer')
 on conflict (id) do update set role=excluded.role,full_name=excluded.full_name,phone=excluded.phone;
 
 insert into public.events(id,title,slug,starts_at,ends_at,status,created_by,venue,city,platform_fee_percent) values
@@ -82,6 +84,11 @@ select throws_ok(
   $$update public.profiles set role='admin' where id='13000000-0000-4000-8000-000000000001'$$,
   '42501',null,'Customer cannot directly update their own role column'
 );
+with changed as (
+  update public.events set status='cancelled'
+  where id='23000000-0000-4000-8000-000000000002' returning 1
+)
+select is(count(*)::int,0,'Customer cannot update event status because RLS denies the row') from changed;
 
 -- Supervisor: assigned-event review scope, read-only operational access.
 reset role;
@@ -94,10 +101,25 @@ select is((select count(*)::integer from public.events where id='23000000-0000-4
 select is((select count(*)::integer from public.bookings),2,'Supervisor can read bookings for the assigned event only');
 select is((select count(*)::integer from public.payment_submissions),2,'Supervisor can read payment submissions for the assigned event only');
 select is((select count(*)::integer from public.profiles where id<>'13000000-0000-4000-8000-000000000003'),0,'Supervisor cannot read other users profiles');
-update public.events set description='unauthorized supervisor edit' where id='23000000-0000-4000-8000-000000000001';
+select throws_ok(
+  $$update public.events set description='unauthorized supervisor edit' where id='23000000-0000-4000-8000-000000000001'$$,
+  '42501',null,'Supervisor cannot update event details without table-level UPDATE privilege'
+);
+with changed as (
+  update public.events set status='cancelled'
+  where id='23000000-0000-4000-8000-000000000001' returning 1
+)
+select is(count(*)::int,0,'Supervisor cannot update event status because RLS denies the row') from changed;
 select is((select description from public.events where id='23000000-0000-4000-8000-000000000001'),null::text,'Supervisor cannot edit event details');
-update public.ticket_types set price=999 where id='33000000-0000-4000-8000-000000000001';
-select is((select price from public.ticket_types where id='33000000-0000-4000-8000-000000000001'),100::numeric,'Supervisor cannot edit ticket types');
+select throws_ok(
+  $ticket_update$update public.ticket_types set price=999 where id='33000000-0000-4000-8000-000000000001'$ticket_update$,
+  '42501',null,'Supervisor cannot directly update ticket types'
+);
+reset role;
+select is((select price from public.ticket_types where id='33000000-0000-4000-8000-000000000001'),100::numeric,'Denied supervisor ticket update leaves price unchanged after RESET ROLE');
+set local role authenticated;
+select set_config('request.jwt.claims','{"sub":"13000000-0000-4000-8000-000000000003","role":"authenticated"}',true);
+select set_config('request.jwt.claim.sub','13000000-0000-4000-8000-000000000003',true);
 select lives_ok(
   $$select public.review_payment_submission('63000000-0000-4000-8000-000000000001','reject','Assigned event test rejection')$$,
   'Supervisor can review a payment for their assigned event'
@@ -125,6 +147,29 @@ select throws_ok(
   'P0001','لا تملك تكليفاً لمراجعة حجوزات هذه الفعالية','Supervisor cannot review payment for an unassigned event'
 );
 select is((select count(*)::integer from public.tickets where event_id='23000000-0000-4000-8000-000000000002'),0,'Supervisor cannot read tickets from an unassigned event');
+
+-- Organizer: the legacy organizer role cannot update event status.
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claims','{"sub":"13000000-0000-4000-8000-000000000009","role":"authenticated"}',true);
+select set_config('request.jwt.claim.sub','13000000-0000-4000-8000-000000000009',true);
+with changed as (
+  update public.events set status='published'
+  where id='23000000-0000-4000-8000-000000000003' returning 1
+)
+select is(count(*)::int,0,'Organizer cannot publish a draft event because RLS denies the row') from changed;
+
+reset role;
+select is(
+  (select array_agg(status order by id) from public.events
+   where id in (
+     '23000000-0000-4000-8000-000000000001',
+     '23000000-0000-4000-8000-000000000002',
+     '23000000-0000-4000-8000-000000000003'
+   )),
+  array['published','published','draft']::text[],
+  'Denied status updates leave all event statuses unchanged'
+);
 
 -- Gatekeeper: no booking/payment access and event-scoped ticket access/check-in.
 reset role;
@@ -204,9 +249,48 @@ select set_config('request.jwt.claims','{"sub":"13000000-0000-4000-8000-00000000
 select set_config('request.jwt.claim.sub','13000000-0000-4000-8000-000000000006',true);
 
 select is((select count(*)::integer from public.bookings),4,'Admin can read platform-wide bookings');
-select is((select count(*)::integer from public.profiles),8,'Admin can read platform user profiles');
-update public.events set description='admin authorized edit' where id='23000000-0000-4000-8000-000000000001';
-select is((select description from public.events where id='23000000-0000-4000-8000-000000000001'),'admin authorized edit','Admin can edit event details');
+select is((select count(*)::integer from public.profiles),9,'Admin can read platform user profiles');
+with changed as (
+  update public.events set status='cancelled'
+  where id='23000000-0000-4000-8000-000000000001' returning 1
+)
+select is(count(*)::int,1,'Admin can update event status') from changed;
+select throws_ok(
+  $event_update$update public.events set description='unauthorized direct admin edit' where id='23000000-0000-4000-8000-000000000001'$event_update$,
+  '42501',null,'Admin cannot directly update event description without table-level UPDATE privilege'
+);
+select lives_ok(
+  $save_rpc$select public.save_admin_event(
+    '23000000-0000-4000-8000-000000000001'::uuid,
+    jsonb_build_object(
+      'title','Authorization Event One',
+      'description','admin authorized edit',
+      'category',null,
+      'city','Khartoum',
+      'venue','Venue One',
+      'starts_at',(select starts_at::text from public.events where id='23000000-0000-4000-8000-000000000001'),
+      'ends_at',(select ends_at::text from public.events where id='23000000-0000-4000-8000-000000000001'),
+      'is_continuous',false,
+      'cover_image_url',null,
+      'is_trending',false,
+      'platform_fee_percent',10
+    ),
+    jsonb_build_array(jsonb_build_object(
+      'id','33000000-0000-4000-8000-000000000001',
+      'name','Event One Ticket',
+      'description',null,
+      'price',100,
+      'currency','SDG',
+      'quantity_total',20,
+      'sales_start_at',null,
+      'sales_end_at',null,
+      'is_active',true
+    )),
+    '[]'::jsonb
+  )$save_rpc$,
+  'Admin can update event details through the approved save_admin_event RPC'
+);
+select is((select description from public.events where id='23000000-0000-4000-8000-000000000001'),'admin authorized edit','Admin RPC updates event details');
 select throws_ok(
   $$select public.admin_update_profile_role('13000000-0000-4000-8000-000000000008','admin',null)$$,
   'P0001','تعيين المشرف الإداري من صلاحيات مالك المنصة فقط','Admin cannot promote a user to admin'
@@ -218,6 +302,11 @@ set local role authenticated;
 select set_config('request.jwt.claims','{"sub":"13000000-0000-4000-8000-000000000007","role":"authenticated"}',true);
 select set_config('request.jwt.claim.sub','13000000-0000-4000-8000-000000000007',true);
 
+with changed as (
+  update public.events set status='cancelled'
+  where id='23000000-0000-4000-8000-000000000002' returning 1
+)
+select is(count(*)::int,1,'Owner can update event status') from changed;
 select lives_ok(
   $$select public.admin_update_profile_role('13000000-0000-4000-8000-000000000008','admin',null)$$,
   'Owner can promote a user to admin'

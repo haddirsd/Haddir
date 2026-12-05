@@ -110,12 +110,28 @@ function seedOk(response, acceptedStatuses, message) {
       title: 'CI deletion test event',
       slug: 'ci-deletion-test-' + eventId,
       created_by: null,
-      starts_at: new Date(Date.now() - 86400000).toISOString(),
-      ends_at: new Date(Date.now() + 86400000).toISOString(),
+      starts_at: new Date(Date.now() + 86400000).toISOString(),
+      ends_at: new Date(Date.now() + 172800000).toISOString(),
       status: 'published'
     }
   });
-  seedOk(event, [201, 204], 'seed past event');
+  seedOk(event, [201, 204], 'seed published future event for stale JWT RPC barrier test');
+
+  const ticketTypeId = crypto.randomUUID();
+  const ticketType = await call('/rest/v1/ticket_types', {
+    method: 'POST', token: service, headers: { Prefer: 'return=minimal' },
+    body: {
+      id: ticketTypeId,
+      event_id: eventId,
+      name: 'Deletion E2E ticket',
+      price: 100,
+      currency: 'SDG',
+      quantity_total: 20,
+      quantity_sold: 0,
+      is_active: true
+    }
+  });
+  seedOk(ticketType, [201, 204], 'seed ticket type for create_booking RPC barrier test');
 
   const booking = await call('/rest/v1/bookings', {
     method: 'POST', token: service, headers: { Prefer: 'return=minimal' },
@@ -206,11 +222,46 @@ function seedOk(response, acceptedStatuses, message) {
   }));
   ok(cleanupResult === 't', 'local cleanup tombstone retained with no receipt paths');
 
-  const stale = await call('/rest/v1/bookings', {
-    method: 'POST', token: jwt, headers: { Prefer: 'return=minimal' },
-    body: { id: crypto.randomUUID(), user_id: uid, event_id: eventId, status: 'pending_payment',
-      customer_name: 'Stale JWT', customer_phone: '0000000000' }
+  const staleRpc = await call('/rest/v1/rpc/create_booking', {
+    method: 'POST',
+    token: jwt,
+    body: {
+      p_event_id: eventId,
+      p_ticket_type_id: ticketTypeId,
+      p_quantity: 1
+    }
   });
-  ok(stale.status >= 400, 'stale JWT cannot create new booking');
-  console.log('RESULT: Auth + Edge Function + Storage deletion end-to-end passed');
+  console.log('STALE_JWT_CREATE_BOOKING_RPC_STATUS:', staleRpc.status);
+  console.log('STALE_JWT_CREATE_BOOKING_RPC_MESSAGE:', safeResponseBody(staleRpc.raw));
+  ok(
+    staleRpc.status === 400
+      && staleRpc.data?.code === 'P0001'
+      && staleRpc.data?.message === 'الحساب قيد الحذف ولا يمكن إنشاء حجوزات جديدة',
+    'create_booking RPC is rejected specifically by the customer deletion write barrier'
+  );
+
+  const staleDirectInsert = await call('/rest/v1/bookings', {
+    method: 'POST',
+    token: jwt,
+    headers: { Prefer: 'return=minimal' },
+    body: {
+      id: crypto.randomUUID(),
+      booking_number: 'STALE-' + crypto.randomUUID(),
+      user_id: uid,
+      event_id: eventId,
+      status: 'pending_payment',
+      customer_name: 'Stale JWT',
+      customer_phone: '0000000000',
+      subtotal: 100
+    }
+  });
+  console.log('STALE_JWT_DIRECT_BOOKINGS_STATUS:', staleDirectInsert.status);
+  console.log('STALE_JWT_DIRECT_BOOKINGS_MESSAGE:', safeResponseBody(staleDirectInsert.raw));
+  ok(
+    staleDirectInsert.status === 403
+      && staleDirectInsert.data?.code === '42501',
+    'stale JWT direct bookings INSERT is independently rejected by table privileges with 42501'
+  );
+
+  console.log('RESULT: Auth + Edge Function + Storage deletion + RPC write-barrier E2E passed');
 })().catch(error => { console.error(error.message); process.exitCode = 1; });
