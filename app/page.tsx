@@ -124,14 +124,12 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
               metadataBase,
               title,
               description,
-              alternates: { canonical: url },
               openGraph: {
                 type: "website",
                 locale: "ar_SD",
                 siteName: "حاضر | Haddir Tickets",
                 title,
                 description,
-                url,
                 images: [{ url: image, width: 1200, height: 630, alt: event.title }],
               },
               twitter: {
@@ -269,6 +267,12 @@ export default async function Page({ searchParams }: PageProps) {
 
   return (
     <>
+      {event ? (
+        <link
+          rel="canonical"
+          href={new URL(`/?event=${encodeURIComponent(event.id)}`, siteUrl).toString()}
+        />
+      ) : null}
       {eventStructuredData ? (
         <script
           type="application/ld+json"
