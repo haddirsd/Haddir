@@ -4,7 +4,6 @@ import { useState, type Dispatch, type SetStateAction } from "react";
 import { CheckCircle2, UserRound, ChevronLeft, ShieldCheck, ClipboardList, ScanLine, Pencil, Trash2, Scale, LockKeyhole, Info, FileText } from "lucide-react";
 import AdvertiserWorkspace from "../../advertiser/components/AdvertiserWorkspace";
 import { PushNotificationSettings } from "./PushNotificationSettings";
-import { HomeAboutSection } from "../../seo/HomeAboutSection";
 
 type AuthUser = { id: string; email?: string } | null;
 
@@ -86,22 +85,14 @@ export function ProfileWorkspace({
   {userRole==="advertiser"&&<AdvertiserWorkspace authUser={authUser} userRole={userRole}/>}
 
  </section>}
- <section className="profile-legal-group" aria-labelledby="profile-legal-title">
-  <div className="profile-legal-heading"><div><strong id="profile-legal-title">الوثائق والسياسات</strong><p>اطّلع على حقوقك والتزاماتك وكيفية التعامل مع بياناتك.</p></div><span>حاضر</span></div>
-  <div className="profile-legal-actions" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:12}}>
-  <button type="button" className="role-workspace-button privacy-entry-button" style={{minWidth:0,width:"100%",padding:"14px 12px",gap:8}} onClick={()=>{setLegalPage("terms");setShowPrivacySecurity(true);window.scrollTo({top:0,behavior:"auto"});}}>
-   <span className="profile-legal-icon terms"><Scale size={21}/></span><span><strong>الشروط والأحكام</strong><small>قواعد استخدام المنصة وحقوق المستخدم والمنظم</small></span><span className="profile-legal-action">قراءة الوثيقة <ChevronLeft size={16}/></span>
-  </button>
-  <button type="button" className="role-workspace-button privacy-entry-button" style={{minWidth:0,width:"100%",padding:"14px 12px",gap:8}} onClick={()=>{setLegalPage("privacy");setShowPrivacySecurity(true);window.scrollTo({top:0,behavior:"auto"});}}>
-   <span className="profile-legal-icon privacy"><LockKeyhole size={21}/></span><span><strong>سياسة الخصوصية</strong><small>البيانات التي نتعامل معها وطرق حمايتها</small></span><span className="profile-legal-action">قراءة الوثيقة <ChevronLeft size={16}/></span>
-  </button>
-  </div>
- </section>
-
- <HomeAboutSection />
-
  {authUser&&<button className="btn profile-logout-button role-logout-button" type="button" onClick={signOut}>تسجيل الخروج</button>}
- <nav className="profile-footer" aria-label="روابط التواصل" style={{gridColumn:"1",gridRow:"5",display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"center",gap:"8px 12px",marginTop:4,padding:"10px 0 4px",fontSize:12,color:"var(--muted)"}}>
+ <nav className="profile-footer" aria-label="روابط ومعلومات حاضر" style={{gridColumn:"1",gridRow:"5",display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"center",gap:"8px 12px",marginTop:4,padding:"10px 0 4px",fontSize:12,color:"var(--muted)"}}>
+  <a href="/about" style={{color:"inherit",textDecoration:"none"}}>حول حاضر</a>
+  <span aria-hidden="true">·</span>
+  <button type="button" onClick={()=>{setLegalPage("terms");setShowPrivacySecurity(true);window.scrollTo({top:0,behavior:"auto"});}} style={{padding:0,border:0,background:"none",color:"inherit",font:"inherit",cursor:"pointer"}}>الشروط والأحكام</button>
+  <span aria-hidden="true">·</span>
+  <button type="button" onClick={()=>{setLegalPage("privacy");setShowPrivacySecurity(true);window.scrollTo({top:0,behavior:"auto"});}} style={{padding:0,border:0,background:"none",color:"inherit",font:"inherit",cursor:"pointer"}}>سياسة الخصوصية</button>
+  <span aria-hidden="true">·</span>
   <a href="https://www.facebook.com/haddir.ticket" target="_blank" rel="noopener noreferrer" style={{color:"inherit",textDecoration:"none"}}>حاضر فيسبوك</a>
   <span aria-hidden="true">·</span>
   <a href="mailto:support@haddir.net" style={{color:"inherit",textDecoration:"none"}}>بريد حاضر</a>
