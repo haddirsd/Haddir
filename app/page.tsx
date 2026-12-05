@@ -5,6 +5,16 @@ type PageProps = {
   searchParams: Promise<{ event?: string | string[] }>;
 };
 
+type PublishedEvent = {
+  id: string;
+  title: string;
+  description: string | null;
+  cover_image_url: string | null;
+  starts_at: string | null;
+  city: string | null;
+  venue: string | null;
+};
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.haddir.net";
 const defaultImage = "/og-image.png";
 
@@ -24,6 +34,34 @@ function logSocialMetadataMetrics(metrics: {
     rest_request_count: metrics.requestCount,
     ...(metrics.httpStatus ? { http_status: metrics.httpStatus } : {}),
   }));
+}
+
+async function fetchPublishedEvent(eventId: string): Promise<PublishedEvent | null> {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!supabaseUrl || !supabaseKey) return null;
+
+  const query = new URLSearchParams({
+    select: "id,title,description,cover_image_url,starts_at,city,venue,status",
+    id: `eq.${eventId}`,
+    status: "eq.published",
+    limit: "1",
+  });
+
+  try {
+    const response = await fetch(`${supabaseUrl}/rest/v1/events?${query.toString()}`, {
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+      },
+      next: { revalidate: 60 },
+    });
+    if (!response.ok) return null;
+    const rows = (await response.json()) as PublishedEvent[];
+    return rows[0] ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
@@ -60,15 +98,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
         });
         restHttpStatus = response.status;
         if (response.ok) {
-          const rows = (await response.json()) as Array<{
-            id: string;
-            title: string;
-            description: string | null;
-            cover_image_url: string | null;
-            starts_at: string | null;
-            city: string | null;
-            venue: string | null;
-          }>;
+          const rows = (await response.json()) as PublishedEvent[];
           dataQueryMs = Number((performance.now() - queryStartedAt).toFixed(1));
           const event = rows[0];
           if (event) {
@@ -192,6 +222,62 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   };
 }
 
-export default function Page() {
-  return <HomeClient />;
+export default async function Page({ searchParams }: PageProps) {
+  const params = await searchParams;
+  const eventId = Array.isArray(params.event) ? params.event[0] : params.event;
+  const event = eventId ? await fetchPublishedEvent(eventId) : null;
+
+  let eventStructuredData: Record<string, unknown> | null = null;
+  if (event) {
+    const eventUrl = new URL(`/?event=${encodeURIComponent(event.id)}`, siteUrl).toString();
+    const eventData: Record<string, unknown> = {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "@id": eventUrl + "#event",
+      name: event.title,
+      url: eventUrl,
+      inLanguage: "ar-SD",
+    };
+
+    if (event.description?.trim()) eventData.description = event.description.trim();
+    if (event.starts_at && Number.isFinite(Date.parse(event.starts_at))) {
+      eventData.startDate = new Date(event.starts_at).toISOString();
+    }
+    if (event.cover_image_url) {
+      try {
+        eventData.image = [new URL(event.cover_image_url, siteUrl).toString()];
+      } catch {
+        // Ignore an invalid optional image URL instead of emitting invalid structured data.
+      }
+    }
+    if (event.venue || event.city) {
+      const place: Record<string, unknown> = {
+        "@type": "Place",
+        name: event.venue || event.city,
+      };
+      if (event.city) {
+        place.address = {
+          "@type": "PostalAddress",
+          addressLocality: event.city,
+          addressCountry: "SD",
+        };
+      }
+      eventData.location = place;
+    }
+    eventStructuredData = eventData;
+  }
+
+  return (
+    <>
+      {eventStructuredData ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(eventStructuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+      ) : null}
+      <HomeClient />
+    </>
+  );
 }
