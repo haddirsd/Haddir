@@ -20,12 +20,8 @@ function record(label, detail) {
   SUMMARY.push(`- **${label}:** ${detail}`);
 }
 
-function safeFilePart(value) {
-  return value.replace(/[^a-z0-9_-]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
-}
-
-async function installReadOnlyNetworkGuard(context) {
-  await context.route("**/*", async (route) => {
+async function installReadOnlyNetworkGuard(page) {
+  await page.route("**/*", async (route) => {
     const request = route.request();
     const method = request.method().toUpperCase();
     if (method === "GET" || method === "HEAD") {
@@ -42,6 +38,7 @@ async function installReadOnlyNetworkGuard(context) {
 }
 
 async function preparePage(context, page) {
+  await installReadOnlyNetworkGuard(page);
   await page.addInitScript(({ key, theme }) => {
     try {
       window.localStorage.setItem(key, theme);
@@ -50,6 +47,9 @@ async function preparePage(context, page) {
     }
   }, { key: STORAGE_KEY, theme: context.__visualTheme });
 
+}
+
+async function disableMotion(page) {
   await page.addStyleTag({
     content: `
       *, *::before, *::after {
@@ -60,7 +60,7 @@ async function preparePage(context, page) {
       }
       html { scroll-behavior: auto !important; }
     `,
-  }).catch(() => {});
+  });
 }
 
 async function verifyTheme(page, expectedTheme, label) {
@@ -141,7 +141,6 @@ async function createContext(browser, theme, width) {
     serviceWorkers: "block",
   });
   context.__visualTheme = theme;
-  await installReadOnlyNetworkGuard(context);
   return context;
 }
 
@@ -152,12 +151,9 @@ try {
       const context = await createContext(browser, theme, width);
       try {
         const home = await context.newPage();
-        await home.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 45000 });
-        const homeResponse = await home.waitForLoadState("load").then(() => home).catch(() => home);
-        const homeStatus = await home.evaluate(() => document.readyState);
-        void homeResponse;
-        void homeStatus;
+        await preparePage(context, home);
         const homeHttpResponse = await home.goto(BASE_URL, { waitUntil: "domcontentloaded", timeout: 45000 });
+        await disableMotion(home);
         if (homeHttpResponse?.status() === 404) {
           await capture(home, "home", theme, width, homeHttpResponse);
         } else {
@@ -179,9 +175,14 @@ try {
             await waitForStableContent(home, "event detail");
             await capture(home, "event", theme, width, homeHttpResponse);
           } else {
+            const parsedEventUrl = new URL(eventTarget, BASE_URL);
+            if (parsedEventUrl.origin !== new URL(BASE_URL).origin) {
+              throw new Error("The optional event_url must use the same origin as https://www.haddir.net.");
+            }
             const eventPage = await context.newPage();
             await preparePage(context, eventPage);
-            const eventResponse = await eventPage.goto(eventTarget, { waitUntil: "domcontentloaded", timeout: 45000 });
+            const eventResponse = await eventPage.goto(parsedEventUrl.toString(), { waitUntil: "domcontentloaded", timeout: 45000 });
+            await disableMotion(eventPage);
             await waitForStableContent(eventPage, "event detail");
             await capture(eventPage, "event", theme, width, eventResponse);
             await eventPage.close();
@@ -194,6 +195,7 @@ try {
           waitUntil: "domcontentloaded",
           timeout: 45000,
         });
+        await disableMotion(about);
         await waitForStableContent(about, "about");
         await capture(about, "about", theme, width, aboutResponse);
         await about.close();
