@@ -173,6 +173,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     metadataBase,
     title,
     description,
+    alternates: { canonical: metadataBase },
     openGraph: {
       type: "website",
       locale: "ar_SD",
