@@ -125,7 +125,7 @@
 
 /* Authentication gate, per-screen headers, loading and dark theme */
 .auth-gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg)}
-.auth-card{width:min(440px,100%);padding:30px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 20px 60px #13363d12;text-align:center}
+.auth-card{width:min(440px,100%);padding:30px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 20px 60px color-mix(in srgb, var(--haddir-accent) 7%, transparent);text-align:center}
 .auth-card>.brand-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 16px;border-radius:18px;background:var(--surface-soft);color:var(--haddir-accent);font-size:28px;font-weight:900}
 .auth-card h1{margin:0 0 10px;font-size:25px}.auth-card>p{color:var(--muted);font-size:12px;line-height:1.9}
 .auth-card .checkout-label{text-align:right;margin-top:20px}.auth-card .checkout-label input{width:100%;height:48px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface-soft);color:var(--fg);font:inherit}
@@ -135,7 +135,7 @@
 .page-loader{position:fixed;z-index:200;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--surface);color:#fff;backdrop-filter:blur(4px)}
 .loader-ring{width:46px;height:46px;border:4px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:haddir-spin .8s linear infinite}
 @keyframes haddir-spin{to{transform:rotate(360deg)}}
-.theme-dark{--bg:var(--bg);--fg:var(--fg);--muted:#a9bdc1;--line:var(--line);background:var(--bg);color:var(--fg)}
+.theme-dark{--bg:var(--bg);--fg:var(--fg);--muted:var(--muted);--line:var(--line);background:var(--bg);color:var(--fg)}
 .theme-dark .topbar,.theme-dark .screen-topbar,.theme-dark .event-card,.theme-dark .notification-item,.theme-dark .profile-card,.theme-dark .detail-topbar,.theme-dark .tier-card,.theme-dark .checkout-section,.theme-dark .checkout-event,.theme-dark .payment-summary,.theme-dark .empty-panel{background:var(--surface);color:var(--fg);border-color:var(--line)}
 .theme-dark .event-body,.theme-dark .detail-content,.theme-dark .payment-screen,.theme-dark .screen{color:var(--fg)}
 .theme-dark .event-title,.theme-dark .detail-section h2,.theme-dark .screen-heading h1{color:var(--fg)}
@@ -148,7 +148,7 @@
 
 /* Home discovery layout: search, categories, trending carousel, then the remaining events */
 .home-discovery{padding:24px 0 42px}
-.home-search{width:100%;max-width:none;min-height:48px;margin:0 0 16px;padding:0 16px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 8px 28px #14434c0a}
+.home-search{width:100%;max-width:none;min-height:48px;margin:0 0 16px;padding:0 16px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 8px 28px color-mix(in srgb, var(--haddir-accent) 4%, transparent)}
 .home-search input{height:36px;font-size:14px}
 .home-categories{display:none}
 .trending-row::-webkit-scrollbar{display:none}
@@ -167,7 +167,7 @@
 .welcome-overlay{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:color-mix(in srgb, var(--haddir-accent) 34%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:welcome-backdrop-in .35s ease both}
 .welcome-motion{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:min(440px,100%);min-height:clamp(220px,38vh,300px);padding:clamp(26px,5vw,42px) 24px;overflow:hidden;border:1px solid var(--line);border-radius:clamp(22px,4vw,30px);background:radial-gradient(circle at 50% 0%,var(--surface-soft) 0,transparent 58%),linear-gradient(145deg,#fff,var(--surface-soft));color:var(--haddir-accent);text-align:center;box-shadow:0 28px 90px color-mix(in srgb, var(--haddir-accent) 24%, transparent);animation:welcome-enter .65s cubic-bezier(.2,.8,.2,1) both}
 .welcome-spark{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:16px;background:var(--surface-soft);color:var(--haddir-accent);animation:welcome-pulse 1.8s ease-in-out infinite}
-.welcome-brand-mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--haddir-accent);font-size:22px;font-weight:900;box-shadow:0 5px 18px #21596414}
+.welcome-brand-mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--haddir-accent);font-size:22px;font-weight:900;box-shadow:0 5px 18px color-mix(in srgb, var(--haddir-accent) 8%, transparent)}
 .welcome-motion strong{max-width:100%;font-size:clamp(25px,5vw,34px);font-weight:900;line-height:1.45;overflow-wrap:anywhere}
 .welcome-motion p{margin:0;color:var(--haddir-accent);font-size:clamp(12px,2.5vw,14px);line-height:1.8}
 .welcome-orbit{position:absolute;left:clamp(18px,6vw,34px);top:clamp(14px,4vw,24px);color:var(--haddir-accent);font-size:clamp(25px,5vw,34px);opacity:.7;animation:welcome-float 2.8s ease-in-out infinite}
@@ -239,7 +239,7 @@
 html[data-theme="dark"] body{background:var(--bg);color:var(--fg)}
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none}
 .auth-theme-toggle{margin:0 0 18px;padding:9px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface,#fff);color:var(--fg);font-size:11px;font-weight:700}
-.theme-dark{--bg:var(--bg);--fg:var(--fg);--muted:#a9bdc1;--line:var(--line);--surface:var(--surface);--surface-soft:#212f32;--green:#8bd2e0;--dark:#b5e8f2;background:var(--bg);color:var(--fg)}
+.theme-dark{--bg:var(--bg);--fg:var(--fg);--muted:var(--muted);--line:var(--line);--surface:var(--surface);--surface-soft:var(--surface);--green:var(--haddir-accent);--dark:var(--surface-soft);background:var(--bg);color:var(--fg)}
 .theme-dark .auth-gate{background:var(--bg)}
 .theme-dark .auth-card,.theme-dark .search-box,.theme-dark .home-search,.theme-dark .category,.theme-dark .empty-state,.theme-dark .checkout-label select,.theme-dark .account-details>div,.theme-dark .receipt-upload,.theme-dark .success-summary,.theme-dark .booking-steps,.theme-dark .detail-quantity,.theme-dark .gatekeeper-card,.theme-dark .haddir-ticket,.theme-dark .step,.theme-dark .payment-placeholder,.theme-dark .payment-summary,.theme-dark .checkout-total,.theme-dark .payment-icon,.theme-dark .profile-card,.theme-dark .notification-item,.theme-dark .ticket-card,.theme-dark .tier-card,.theme-dark .checkout-section,.theme-dark .checkout-event,.theme-dark .event-card,.theme-dark .bottom-nav,.theme-dark .screen-topbar,.theme-dark .topbar,.theme-dark .detail-topbar{background:var(--surface);color:var(--fg);border-color:var(--line)}
 .theme-dark .home-search input,.theme-dark .search-box input,.theme-dark .auth-card input,.theme-dark .checkout-label select,.theme-dark .gatekeeper-input input{background:transparent;color:var(--fg)}
@@ -304,7 +304,7 @@ html[data-theme="dark"] body{background:var(--bg);color:var(--fg)}
 .live-pill{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft);color:var(--haddir-accent);font-size:10px;font-weight:800}
 .trending-carousel{display:flex;align-items:stretch;gap:16px;width:100%;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;padding:4px calc((100% - min(72vw,520px))/2) 17px;direction:ltr;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
 .trending-carousel::-webkit-scrollbar{display:none}
-.trending-carousel .trending-card{flex:0 0 min(72vw,520px);width:min(72vw,520px);max-width:min(72vw,520px);overflow:hidden;border-radius:25px;background:var(--surface);color:white;box-shadow:0 14px 34px #11282c22;cursor:pointer;scroll-snap-align:center;outline:none}
+.trending-carousel .trending-card{flex:0 0 min(72vw,520px);width:min(72vw,520px);max-width:min(72vw,520px);overflow:hidden;border-radius:25px;background:var(--surface);color:white;box-shadow:0 14px 34px color-mix(in srgb, var(--haddir-accent) 13%, transparent);cursor:pointer;scroll-snap-align:center;outline:none}
 @media(prefers-reduced-motion:reduce){.trending-carousel{scroll-behavior:auto}}
 .trending-card:focus-visible{outline:3px solid var(--haddir-accent);outline-offset:3px}
 .trending-card-media{position:relative;height:270px;overflow:hidden;background:linear-gradient(135deg,var(--haddir-accent),var(--haddir-accent));color:#fff}
@@ -339,7 +339,7 @@ html[data-theme="dark"] body{background:var(--bg);color:var(--fg)}
 
 
 /* Premium event details refresh */
-.detail-screen{background:var(--bg);background-image:radial-gradient(ellipse at 50% -12%,rgba(62,136,151,.12),transparent 48%)}
+.detail-screen{background:var(--bg);background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb, var(--haddir-accent) 12%, transparent),transparent 48%)}
 .detail-topbar{height:68px;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:var(--line)}
 .detail-topbar>span{font-size:12px;letter-spacing:.02em}
 .detail-back,.detail-share{min-height:40px}
@@ -439,7 +439,7 @@ body{font-size:16px}
 /* Event details layout refinement */
 .detail-screen{
  background:var(--bg);
- background-image:radial-gradient(ellipse at 50% 0,rgba(78,149,163,.09),transparent 42%);
+ background-image:radial-gradient(ellipse at 50% 0,color-mix(in srgb, var(--haddir-accent) 9%, transparent),transparent 42%);
 }
 .detail-topbar{
  height:66px;
@@ -900,7 +900,7 @@ body{font-size:16px}
 /* Admin events card management */
 .admin-event-add{order:-1;min-height:44px;padding-inline:20px;font-size:14px}
 .admin-event-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;padding-top:8px}
-.admin-event-card{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0;padding:19px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:0 5px 18px #16414908}
+.admin-event-card{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0;padding:19px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:0 5px 18px color-mix(in srgb, var(--haddir-accent) 3%, transparent)}
 .admin-event-card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .admin-event-card-title h4{margin:0;color:var(--fg);font-size:16px;line-height:1.7;overflow-wrap:anywhere}
 .admin-event-status{flex:none;padding:5px 9px;border-radius:99px;background:var(--surface-soft);color:var(--muted);font-size:10px;font-weight:800}
@@ -927,7 +927,7 @@ body{font-size:16px}
 
 /* Admin bookings card layout */
 .admin-booking-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;padding-top:8px}
-.admin-booking-card{min-width:0;padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:0 5px 18px #16414908}
+.admin-booking-card{min-width:0;padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:0 5px 18px color-mix(in srgb, var(--haddir-accent) 3%, transparent)}
 .admin-booking-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
 .admin-booking-card-head>div{min-width:0}
 .admin-booking-card-head small,.admin-booking-card-grid small{display:block;margin-bottom:5px;color:var(--muted);font-size:10px;font-weight:600}
@@ -947,7 +947,7 @@ body{font-size:16px}
 
 /* Admin payment review cards */
 .admin-payment-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:15px;padding-top:8px}
-.admin-payment-card{min-width:0;padding:19px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 5px 18px #16414908}
+.admin-payment-card{min-width:0;padding:19px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 5px 18px color-mix(in srgb, var(--haddir-accent) 3%, transparent)}
 .admin-payment-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .admin-payment-card-head>div{min-width:0}
 .admin-payment-card-head small,.admin-payment-card-grid small{display:block;margin-bottom:5px;color:var(--muted);font-size:10px;font-weight:700}
@@ -993,7 +993,7 @@ body{font-size:16px}
  .admin-users-table,.admin-users-table tbody{display:block;width:100%}
  .admin-users-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
  .admin-users-table tbody{display:grid;grid-template-columns:1fr;gap:11px}
- .admin-users-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 10px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 3px 12px #13363d08}
+ .admin-users-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 10px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 3px 12px color-mix(in srgb, var(--haddir-accent) 3%, transparent)}
  .admin-users-table td{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:5px;padding:0;border:0;font-size:12px}
  .admin-users-table td:before{content:attr(data-label);color:#93879d;font-size:10px;font-weight:700}
  .admin-users-table td:first-child,.admin-users-table td:last-child{grid-column:1/-1}
@@ -1058,7 +1058,7 @@ body{font-size:16px}
 /* Role-based workspaces in the customer profile */
 .role-workspace-section{display:grid;gap:12px;margin:22px 0}
 .role-workspace-button{display:flex;align-items:center;gap:13px;width:100%;padding:16px;border:1px solid var(--line);border-radius:17px;background:#fff;color:var(--fg);text-align:right;cursor:pointer;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
-.role-workspace-button:hover{transform:translateY(-2px);border-color:var(--line);box-shadow:0 10px 25px #14434c0d}
+.role-workspace-button:hover{transform:translateY(-2px);border-color:var(--line);box-shadow:0 10px 25px color-mix(in srgb, var(--haddir-accent) 5%, transparent)}
 .role-workspace-button>span:nth-child(2){display:grid;gap:5px;flex:1;min-width:0}
 .role-workspace-button strong{font-size:13px}
 .role-workspace-button small{color:var(--muted);font-size:10px;line-height:1.8}
@@ -2119,10 +2119,10 @@ body{font-size:16px}
 .header-icon.theme-toggle{
   width:64px;height:36px;padding:4px;border:1px solid var(--line);border-radius:999px;
   background:linear-gradient(135deg,var(--surface-soft),var(--surface-soft));color:var(--haddir-accent);
-  box-shadow:inset 0 1px 3px #2449501a;transition:background .25s,border-color .25s;
+  box-shadow:inset 0 1px 3px color-mix(in srgb, var(--haddir-accent) 10%, transparent);transition:background .25s,border-color .25s;
 }
 .theme-toggle-track{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;padding:0 6px;border-radius:999px;font-size:11px}
-.theme-toggle-knob{position:absolute;top:2px;right:2px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#d28a28;font-size:15px;box-shadow:0 2px 7px #13343b30;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.theme-toggle-knob{position:absolute;top:2px;right:2px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#d28a28;font-size:15px;box-shadow:0 2px 7px color-mix(in srgb, var(--haddir-accent) 19%, transparent);transition:transform .28s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
 .theme-dark .header-icon.theme-toggle{
   border-color:var(--haddir-accent);background:linear-gradient(135deg,var(--haddir-accent),var(--surface));color:var(--fg);
 }
@@ -2136,7 +2136,7 @@ body{font-size:16px}
   --card-bg:var(--surface);
   --border-color:var(--line);
   --border:var(--line);
-  --primary:#8bd2e0;
+  --primary:var(--haddir-accent);
 }
 
 /* Administration workspace follows the same saved theme as the customer app */
@@ -2534,9 +2534,9 @@ body{font-size:16px}
   --glass-bg:rgba(255,255,255,.64);
   --glass-bg-strong:rgba(255,255,255,.82);
   --glass-border:rgba(255,255,255,.72);
-  --glass-shadow:0 12px 34px rgba(24,80,91,.09);
+  --glass-shadow:0 12px 34px color-mix(in srgb, var(--haddir-accent) 9%, transparent);
   --glass-blur:18px;
-  --glass-accent:rgba(53,167,190,.10);
+  --glass-accent:color-mix(in srgb, var(--haddir-accent) 10%, transparent);
 }
 body{
   background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb, var(--haddir-accent) 13%, transparent),transparent 34rem),
@@ -2653,11 +2653,11 @@ body{
   backdrop-filter:blur(var(--glass-blur)) saturate(150%);
 }
 .theme-dark{
-  --glass-bg:rgba(29,48,52,.70);
-  --glass-bg-strong:rgba(23,40,43,.84);
-  --glass-border:rgba(166,219,230,.16);
+  --glass-bg:color-mix(in srgb, var(--surface) 70%, transparent);
+  --glass-bg-strong:color-mix(in srgb, var(--bg) 84%, transparent);
+  --glass-border:color-mix(in srgb, var(--haddir-accent) 16%, transparent);
   --glass-shadow:0 14px 36px rgba(0,0,0,.22);
-  --glass-accent:rgba(137,211,226,.14);
+  --glass-accent:color-mix(in srgb, var(--haddir-accent) 14%, transparent);
   background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb, var(--haddir-accent) 18%, transparent),transparent 34rem),
     radial-gradient(ellipse at 94% 28%,color-mix(in srgb, var(--haddir-accent) 14%, transparent),transparent 30rem),
     var(--bg);
@@ -2802,10 +2802,10 @@ body{
    Font remains IBM Plex Sans Arabic.
    ========================================================= */
 :root{
-  --bg:#eef6f9;
+  --bg:var(--surface-soft);
   --fg:var(--fg);
   --muted:var(--muted);
-  --line:rgba(8,75,91,.13);
+  --line:color-mix(in srgb, var(--haddir-accent) 13%, transparent);
   --surface:rgba(255,255,255,.78);
   --surface-soft:var(--surface-soft);
   --green:var(--haddir-accent);
@@ -2813,7 +2813,7 @@ body{
   --haddir-accent:var(--haddir-accent);
   --haddir-accent-strong:var(--haddir-accent);
   --haddir-glass:rgba(255,255,255,.72);
-  --haddir-shadow:0 18px 50px rgba(5,45,58,.09);
+  --haddir-shadow:0 18px 50px color-mix(in srgb, var(--haddir-accent) 9%, transparent);
   color-scheme:light;
 }
 html[data-theme="dark"]{color-scheme:dark}
@@ -2830,17 +2830,17 @@ body{
 }
 ::selection{background:color-mix(in srgb, var(--haddir-accent) 30%, transparent);color:var(--fg)}
 .theme-dark{
-  --bg:#030b0e;
-  --fg:#e7f7fb;
-  --muted:#91aeb8;
-  --line:rgba(125,211,228,.17);
-  --surface:rgba(7,29,36,.78);
+  --bg:var(--bg);
+  --fg:var(--surface-soft);
+  --muted:var(--muted);
+  --line:color-mix(in srgb, var(--haddir-accent) 17%, transparent);
+  --surface:color-mix(in srgb, var(--bg) 78%, transparent);
   --surface-soft:var(--surface);
   --green:var(--haddir-accent);
   --dark:var(--haddir-accent);
   --haddir-accent:var(--haddir-accent);
   --haddir-accent-strong:var(--haddir-accent);
-  --haddir-glass:rgba(7,29,36,.72);
+  --haddir-glass:color-mix(in srgb, var(--bg) 72%, transparent);
   --haddir-shadow:0 20px 60px rgba(0,0,0,.32);
   background:radial-gradient(ellipse at 12% -5%,color-mix(in srgb, var(--haddir-accent) 16%, transparent),transparent 34rem),
     radial-gradient(ellipse at 100% 30%,color-mix(in srgb, var(--haddir-accent) 10%, transparent),transparent 32rem),
@@ -3110,13 +3110,13 @@ input:focus,textarea:focus,select:focus{
    Presentation layer only. IBM Plex Sans Arabic remains the app font.
    ========================================================= */
 :root{
-  --bg:#eef6f9;
+  --bg:var(--surface-soft);
   --fg:var(--fg);
-  --muted:rgba(8,32,40,.65);
-  --line:rgba(8,55,71,.14);
+  --muted:color-mix(in srgb, var(--bg) 65%, transparent);
+  --line:color-mix(in srgb, var(--haddir-accent) 14%, transparent);
   --surface:rgba(255,255,255,.68);
   --surface-strong:rgba(255,255,255,.84);
-  --surface-soft:rgba(216,236,243,.76);
+  --surface-soft:color-mix(in srgb, var(--surface-soft) 76%, transparent);
   --green:var(--haddir-accent);
   --dark:var(--haddir-accent-strong);
   --haddir-accent:var(--haddir-accent);
@@ -3124,21 +3124,21 @@ input:focus,textarea:focus,select:focus{
   --haddir-accent-glow:color-mix(in srgb, var(--haddir-accent) 20%, transparent);
   --haddir-glass-blur:22px;
   --haddir-glass-border:rgba(255,255,255,.66);
-  --haddir-glass-shadow:0 18px 44px rgba(4,47,60,.11),inset 0 1px 0 rgba(255,255,255,.62);
+  --haddir-glass-shadow:0 18px 44px color-mix(in srgb, var(--haddir-accent) 11%, transparent),inset 0 1px 0 rgba(255,255,255,.62);
 }
 .theme-dark{
-  --bg:#030b0e;
+  --bg:var(--bg);
   --fg:#fff;
   --muted:rgba(255,255,255,.62);
   --line:rgba(255,255,255,.14);
   --surface:rgba(255,255,255,.06);
-  --surface-strong:rgba(7,29,36,.82);
-  --surface-soft:rgba(7,29,36,.72);
+  --surface-strong:color-mix(in srgb, var(--bg) 82%, transparent);
+  --surface-soft:color-mix(in srgb, var(--bg) 72%, transparent);
   --green:var(--haddir-accent);
   --dark:var(--haddir-accent);
   --haddir-accent:var(--haddir-accent);
-  --haddir-accent-soft:rgba(56,189,248,.15);
-  --haddir-accent-glow:rgba(56,189,248,.35);
+  --haddir-accent-soft:color-mix(in srgb, var(--haddir-accent) 15%, transparent);
+  --haddir-accent-glow:color-mix(in srgb, var(--haddir-accent) 35%, transparent);
   --haddir-glass-border:rgba(255,255,255,.14);
   --haddir-glass-shadow:0 20px 48px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08);
 }
@@ -3648,7 +3648,7 @@ button:focus-visible,[role=button]:focus-visible,a:focus-visible{
 .gatekeeper-manual-history,.gatekeeper-result{padding:15px!important;border-radius:18px!important}
 
 /* Remove residual violet/purple color cues from inherited components */
-[class*="purple"],[class*="violet"],[style*="var(--haddir-accent)"],[style*="#2e7482"]{--tw-text-opacity:1}
+[class*="purple"],[class*="violet"],[style*="var(--haddir-accent)"],[style*="var(--haddir-accent)"]{--tw-text-opacity:1}
 .text-purple-300,.text-purple-400,.text-violet-300,.text-violet-400{color:var(--green)!important}
 .bg-purple-500,.bg-violet-500{background:var(--green)!important}
 .border-purple-400,.border-violet-400{border-color:color-mix(in srgb,var(--green) 35%,var(--line))!important}
@@ -3702,41 +3702,41 @@ button:focus-visible,[role=button]:focus-visible,a:focus-visible{
 :root,
 html[data-theme="light"]{
   color-scheme:light;
-  --bg:#eef6f9;
+  --bg:var(--surface-soft);
   --bg-secondary:var(--surface-soft);
   --fg:var(--fg);
-  --muted:rgba(8,32,40,.65);
-  --line:rgba(8,55,71,.12);
+  --muted:color-mix(in srgb, var(--bg) 65%, transparent);
+  --line:color-mix(in srgb, var(--haddir-accent) 12%, transparent);
   --surface:rgba(255,255,255,.68);
   --surface-strong:rgba(255,255,255,.84);
-  --surface-soft:rgba(216,236,243,.76);
+  --surface-soft:color-mix(in srgb, var(--surface-soft) 76%, transparent);
   --green:var(--haddir-accent);
   --dark:var(--haddir-accent-strong);
   --haddir-accent:var(--haddir-accent);
-  --haddir-accent-strong:#0369a1;
+  --haddir-accent-strong:var(--haddir-accent);
   --haddir-accent-soft:color-mix(in srgb, var(--haddir-accent) 15%, transparent);
   --haddir-accent-glow:color-mix(in srgb, var(--haddir-accent) 20%, transparent);
   --haddir-glass-blur:22px;
   --haddir-glass-border:rgba(255,255,255,.66);
-  --haddir-glass-shadow:0 18px 44px rgba(4,47,60,.11),inset 0 1px 0 rgba(255,255,255,.62);
+  --haddir-glass-shadow:0 18px 44px color-mix(in srgb, var(--haddir-accent) 11%, transparent),inset 0 1px 0 rgba(255,255,255,.62);
 }
 html[data-theme="dark"],
 .theme-dark{
   color-scheme:dark;
-  --bg:#030b0e;
-  --bg-secondary:#071d24;
+  --bg:var(--bg);
+  --bg-secondary:var(--bg);
   --fg:#fff;
   --muted:rgba(255,255,255,.62);
   --line:rgba(255,255,255,.14);
   --surface:rgba(255,255,255,.06);
-  --surface-strong:rgba(7,29,36,.82);
-  --surface-soft:rgba(7,29,36,.72);
+  --surface-strong:color-mix(in srgb, var(--bg) 82%, transparent);
+  --surface-soft:color-mix(in srgb, var(--bg) 72%, transparent);
   --green:var(--haddir-accent);
   --dark:var(--haddir-accent);
   --haddir-accent:var(--haddir-accent);
   --haddir-accent-strong:var(--haddir-accent);
-  --haddir-accent-soft:rgba(56,189,248,.15);
-  --haddir-accent-glow:rgba(56,189,248,.35);
+  --haddir-accent-soft:color-mix(in srgb, var(--haddir-accent) 15%, transparent);
+  --haddir-accent-glow:color-mix(in srgb, var(--haddir-accent) 35%, transparent);
   --haddir-glass-border:rgba(255,255,255,.14);
   --haddir-glass-shadow:0 20px 48px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08);
 }
@@ -7585,8 +7585,8 @@ html[data-theme="dark"] .admin-panel .admin-event-editor-page .admin-event-form-
 html[data-theme="light"]{
   --primary:var(--haddir-accent);
   --accent:var(--haddir-gold);
-  --success:#0B7F6C;
-  --success-bright:#14D3B4;
+  --success:var(--success-strong);
+  --success-bright:var(--success);
   --danger:#FF5470;
   --bg:var(--bg);
   --surface:#FFFFFF;
@@ -7604,19 +7604,19 @@ html[data-theme="dark"],
 .theme-dark{
   --primary:var(--haddir-accent);
   --accent:var(--haddir-gold);
-  --success:#14D3B4;
-  --success-bright:#14D3B4;
+  --success:var(--success);
+  --success-bright:var(--success);
   --danger:#FF5470;
   --bg:var(--bg);
   --surface:var(--surface);
   --surface-soft:var(--surface-soft);
-  --text:#F4F2FF;
+  --text:var(--fg);
   --text-2:var(--muted);
   --fg:var(--text);
   --muted:var(--text-2);
   --green:var(--primary);
   --dark:var(--muted);
-  --line:rgba(185,168,255,.17);
+  --line:color-mix(in srgb, var(--haddir-accent) 17%, transparent);
   color-scheme:dark;
 }
 html,body{background:var(--bg);color:var(--text)}
@@ -7781,8 +7781,8 @@ html,body{background:var(--bg);color:var(--text)}
 :root{
   --primary:var(--haddir-accent);
   --accent:var(--haddir-gold);
-  --success:#0B7F6C;
-  --success-bright:#14D3B4;
+  --success:var(--success-strong);
+  --success-bright:var(--success);
   --danger:#FF5470;
   --bg:var(--bg);
   --surface:#FFFFFF;
@@ -7806,19 +7806,19 @@ html[data-theme="dark"]{
   --bg:var(--bg);
   --surface:var(--surface);
   --surface-soft:var(--surface-soft);
-  --text:#F4F2FF;
+  --text:var(--fg);
   --text-2:var(--muted);
   --fg:var(--text);
   --muted:var(--text-2);
   --green:var(--primary);
   --dark:var(--muted);
-  --line:rgba(185,168,255,.17);
+  --line:color-mix(in srgb, var(--haddir-accent) 17%, transparent);
   --haddir-accent:var(--primary);
   --haddir-accent-strong:var(--muted);
-  --haddir-glass:rgba(26,22,51,.96);
+  --haddir-glass:color-mix(in srgb, var(--bg) 96%, transparent);
   --surface-strong:var(--surface);
   --glass-bg:var(--surface);
-  --glass-bg-strong:rgba(26,22,51,.98);
+  --glass-bg-strong:color-mix(in srgb, var(--bg) 98%, transparent);
   color-scheme:dark;
 }
 :is(.app-shell.theme-dark, html[data-theme="dark"] .app-shell:not(.theme-dark)),
@@ -7828,19 +7828,19 @@ html[data-theme="dark"]{
   --bg:var(--bg);
   --surface:var(--surface);
   --surface-soft:var(--surface-soft);
-  --text:#F4F2FF;
+  --text:var(--fg);
   --text-2:var(--muted);
   --fg:var(--text);
   --muted:var(--text-2);
   --green:var(--primary);
   --dark:var(--muted);
-  --line:rgba(185,168,255,.17);
+  --line:color-mix(in srgb, var(--haddir-accent) 17%, transparent);
   --haddir-accent:var(--primary);
   --haddir-accent-strong:var(--muted);
-  --haddir-glass:rgba(26,22,51,.96);
+  --haddir-glass:color-mix(in srgb, var(--bg) 96%, transparent);
   --surface-strong:var(--surface);
   --glass-bg:var(--surface);
-  --glass-bg-strong:rgba(26,22,51,.98);
+  --glass-bg-strong:color-mix(in srgb, var(--bg) 98%, transparent);
   color-scheme:dark;
   background:var(--bg)!important;
   color:var(--text)!important;
@@ -7998,8 +7998,8 @@ html[data-theme="dark"] :is(.app-shell.theme-dark, html[data-theme="dark"] .app-
 :root{
   --primary:var(--haddir-accent);
   --accent:var(--haddir-gold);
-  --success:#0B7F6C;
-  --success-bright:#14D3B4;
+  --success:var(--success-strong);
+  --success-bright:var(--success);
   --danger:#FF5470;
   --bg:var(--bg);
   --surface:#FFFFFF;
@@ -8012,15 +8012,15 @@ html[data-theme="dark"]{
   --bg:var(--bg);
   --surface:var(--surface);
   --surface-soft:var(--surface-soft);
-  --text:#F4F2FF;
+  --text:var(--fg);
   --text-2:var(--muted);
-  --success:#14D3B4;
+  --success:var(--success);
 }
 .app-shell:not(.theme-dark),.admin-shell:not(.theme-dark){
-  --success:#0B7F6C;
+  --success:var(--success-strong);
 }
 :is(.app-shell.theme-dark, html[data-theme="dark"] .app-shell:not(.theme-dark)),:is(.admin-shell.theme-dark, html[data-theme="dark"] .admin-shell:not(.theme-dark)){
-  --success:#14D3B4;
+  --success:var(--success);
 }
 
 /* Replace legacy teal/blue accents with the approved purple identity. */
@@ -8615,7 +8615,7 @@ html[data-theme="dark"] body,
 :is(.app-shell.theme-dark, html[data-theme="dark"] .app-shell:not(.theme-dark)),
 :is(.admin-shell.theme-dark, html[data-theme="dark"] .admin-shell:not(.theme-dark)),
 .theme-dark.admin-denied{
-  --bg:#1D135D!important;
+  --bg:var(--bg)!important;
 }
 html[data-theme="dark"] body,
 html[data-theme="dark"] .app-shell,
@@ -9283,11 +9283,11 @@ html[data-theme="dark"] .auth-gate,
    Success/availability/confirmed-ticket teal is intentionally preserved. */
 .app-shell:not(.theme-dark) .detail-screen{
   background-color:var(--bg)!important;
-  background-image:radial-gradient(ellipse at 50% 0,rgba(91,46,255,.075),transparent 44%)!important;
+  background-image:radial-gradient(ellipse at 50% 0,color-mix(in srgb, var(--haddir-accent) 8%, transparent),transparent 44%)!important;
 }
 :is(.app-shell.theme-dark, html[data-theme="dark"] .app-shell:not(.theme-dark)) .detail-screen{
   background-color:var(--haddir-accent)!important;
-  background-image:radial-gradient(ellipse at 50% 0,rgba(185,168,255,.12),transparent 46%)!important;
+  background-image:radial-gradient(ellipse at 50% 0,color-mix(in srgb, var(--haddir-accent) 12%, transparent),transparent 46%)!important;
 }
 .app-shell:not(.theme-dark) .detail-screen .map-link{
   color:var(--haddir-accent)!important;
@@ -9352,7 +9352,7 @@ html[data-theme="dark"] .auth-gate,
 .admin-shell:not(.theme-dark){
   --admin-brand:var(--haddir-accent);
   --admin-brand-soft:var(--surface-soft);
-  --admin-brand-border:rgba(91,46,255,.18);
+  --admin-brand-border:color-mix(in srgb, var(--haddir-accent) 18%, transparent);
   background:var(--bg)!important;color:var(--fg)!important;
 }
 .admin-shell:not(.theme-dark) .admin-sidebar,
@@ -9577,7 +9577,7 @@ html[data-theme="dark"] .auth-gate,
   background:linear-gradient(145deg,var(--surface-soft) 0%,var(--muted) 100%)!important;
   border:2px solid var(--surface)!important;
   color:var(--haddir-accent)!important;
-  -webkit-text-fill-color:#1D135D!important;
+  -webkit-text-fill-color:var(--bg)!important;
   box-shadow:0 4px 14px rgba(0,0,0,.38)!important;
 }
 :is(.app-shell.theme-dark, html[data-theme="dark"] .app-shell:not(.theme-dark)) .profile-avatar-wrap .profile-avatar-edit svg{
@@ -9676,29 +9676,29 @@ html[data-theme="dark"] .auth-gate,
 /* Haddir dashboard visual audit — unified admin, supervisor, advertiser and gatekeeper surfaces. */
 .admin-shell{
   --primary:var(--haddir-accent);
-  --primary-soft:rgba(91,46,255,.09);
+  --primary-soft:color-mix(in srgb, var(--haddir-accent) 9%, transparent);
   --bg:var(--bg);
   --surface:#FFFFFF;
   --surface-strong:#FFFFFF;
   --surface-soft:var(--bg);
   --fg:var(--fg);
   --muted:var(--muted);
-  --line:rgba(91,46,255,.14);
-  --green:#0B7F6C;
+  --line:color-mix(in srgb, var(--haddir-accent) 14%, transparent);
+  --green:var(--success-strong);
   background:var(--bg)!important;
   color:var(--fg)!important;
 }
 :is(.admin-shell.theme-dark, html[data-theme="dark"] .admin-shell:not(.theme-dark)){
-  --bg:#1D135D;
+  --bg:var(--bg);
   --surface:var(--surface);
   --surface-strong:var(--surface);
-  --surface-soft:#241B49;
-  --fg:#F4F2FF;
+  --surface-soft:var(--fg);
+  --fg:var(--fg);
   --muted:var(--muted);
-  --line:rgba(185,168,255,.20);
+  --line:color-mix(in srgb, var(--haddir-accent) 20%, transparent);
   --primary:var(--haddir-accent);
-  --primary-soft:rgba(91,46,255,.18);
-  --green:#34D399;
+  --primary-soft:color-mix(in srgb, var(--haddir-accent) 18%, transparent);
+  --green:var(--success);
   background:var(--haddir-accent)!important;
   color:var(--fg)!important;
 }
@@ -10059,7 +10059,7 @@ html[data-theme="dark"] .auth-gate,
   outline-offset: 3px !important;
 }
 :is(.app-shell.theme-dark, html[data-theme="dark"] .app-shell:not(.theme-dark)) :is(button,a,[role="button"],input,select,textarea):focus-visible {
-  outline-color: rgba(185,168,255,.82) !important;
+  outline-color: color-mix(in srgb, var(--haddir-accent) 82%, transparent) !important;
 }
 @media (max-width: 360px) {
   .app-shell .screen-topbar { padding-inline: 12px !important; }
