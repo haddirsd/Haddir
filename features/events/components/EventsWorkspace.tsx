@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import type { ReactNode } from "react";
 import { useEvents } from "../hooks/useEvents";
 import { useEventWorkspace } from "../hooks/useEventWorkspace";
 import { HomeEventsWorkspace } from "./HomeEventsWorkspace";
@@ -18,7 +17,6 @@ type EventsWorkspaceProps = {
   onRequireLogin: () => void;
   onRequirePhone: () => void;
   onGoNotifications: () => void;
-  homeAboutSection?: ReactNode;
 };
 
 /** Owns the complete public event experience: data, URLs, details and booking. */
@@ -33,7 +31,6 @@ export function EventsWorkspace({
   onRequireLogin,
   onRequirePhone,
   onGoNotifications,
-  homeAboutSection,
 }: EventsWorkspaceProps) {
   const { events, eventsLoading, eventsError, ticketTypesError, refreshEvents } = useEvents();
   const workspace = useEventWorkspace({
@@ -105,7 +102,6 @@ export function EventsWorkspace({
           onRetry={() => void refreshEvents()}
         />
       )}
-      {showHome && !selectedEvent ? homeAboutSection : null}
       {selectedEvent && (
         <EventDetails
           event={selectedEvent}
