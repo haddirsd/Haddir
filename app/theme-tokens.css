@@ -9,7 +9,7 @@
   --line: rgba(45, 28, 112, 0.14);
   --surface: rgba(255, 255, 255, 0.88);
   --surface-soft: #efecff;
-  --green: #16a34a;
+  --green: var(--haddir-accent);
   --success: #16a34a;
   --success-strong: #15803d;
   --success-soft: rgba(22, 163, 74, 0.12);
@@ -44,7 +44,7 @@ html[data-theme="dark"] {
   --line: rgba(235, 229, 255, 0.16);
   --surface: rgba(39, 29, 112, 0.92);
   --surface-soft: #291f70;
-  --green: #4ade80;
+  --green: var(--haddir-accent);
   --success: #4ade80;
   --success-strong: #86efac;
   --success-soft: rgba(74, 222, 128, 0.14);
