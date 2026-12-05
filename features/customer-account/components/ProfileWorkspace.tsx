@@ -98,6 +98,13 @@ export function ProfileWorkspace({
  </section>
 
  {authUser&&<button className="btn profile-logout-button role-logout-button" type="button" onClick={signOut}>تسجيل الخروج</button>}
+ <nav className="profile-footer" aria-label="روابط التواصل" style={{gridColumn:"1",gridRow:"5",display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"center",gap:"8px 12px",marginTop:4,padding:"10px 0 4px",fontSize:12,color:"var(--muted)"}}>
+  <a href="https://www.facebook.com/haddir.ticket" target="_blank" rel="noopener noreferrer" style={{color:"inherit",textDecoration:"none"}}>حاضر فيسبوك</a>
+  <span aria-hidden="true">·</span>
+  <a href="mailto:support@haddir.net" style={{color:"inherit",textDecoration:"none"}}>بريد حاضر</a>
+  <span aria-hidden="true">·</span>
+  <a href="https://www.tiktok.com/@haddir.ticket" target="_blank" rel="noopener noreferrer" style={{color:"inherit",textDecoration:"none"}}>حاضر تيك توك</a>
+ </nav>
  </section>}
 
  

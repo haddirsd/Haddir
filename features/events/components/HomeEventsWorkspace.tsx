@@ -90,13 +90,10 @@ export function HomeEventsWorkspace({ events, searchQuery, onSearchChange, loadi
   return (
     <section className="home-discovery redesigned-home" id="events">
       <div className="container">
-        <header className="home-seo-intro" style={{ maxWidth: "900px", margin: "0 auto 24px", textAlign: "center" }}>
-          <h1 id="home-seo-title" style={{ fontSize: "clamp(1.35rem, 3vw, 2rem)", lineHeight: 1.5, margin: "0 0 8px" }}>
+        <header className="home-seo-intro" style={{ maxWidth: "900px", margin: "0 auto 16px", textAlign: "center" }}>
+          <h1 id="home-seo-title" style={{ fontSize: "clamp(1.35rem, 3vw, 2rem)", lineHeight: 1.5, margin: 0 }}>
             حاضر – منصة التذاكر والفعاليات في السودان
           </h1>
-          <p style={{ fontSize: "0.98rem", lineHeight: 1.9, margin: 0, opacity: 0.88 }}>
-            منصة حاضر للتذاكر (Haddir Ticket | Haddir Tickets) تجمع لك الفعاليات والأنشطة والمناسبات في السودان؛ اكتشف أحدث الحفلات الجماهيرية والأمسيات الغنائية والبازارات والمهرجانات والمعارض والفعاليات الثقافية والترفيهية والرياضية، واستعرض مواعيدها ومواقعها واحجز تذكرتك إلكترونياً بسهولة. تابع الفعاليات القادمة في الخرطوم وبورتسودان ومدني وكوستي ودنقلا وكسلا وعطبرة وسائر مدن السودان.
-          </p>
         </header>
         <EventFilters value={searchQuery} onChange={onSearchChange} />
 
