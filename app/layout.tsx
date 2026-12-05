@@ -12,7 +12,10 @@ export const viewport: Viewport = {
   themeColor: "#5B2EFF",
 };
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.haddir.net";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "حاضر | فعاليات السودان في مكان واحد",
   description: "اكتشف الفعاليات القادمة واحجز تذكرتك بسهولة مع حاضر.",
   appleWebApp: {
@@ -26,7 +29,7 @@ export const metadata: Metadata = {
     siteName: "حاضر",
     title: "حاضر | فعاليات السودان في مكان واحد",
     description: "اكتشف الفعاليات القادمة واحجز تذكرتك بسهولة مع حاضر.",
-    images: [{ url: "https://haddir-ticket.vercel.app/og-image.png", width: 1200, height: 630, alt: "حاضر" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "حاضر" }],
   },
   twitter: {
     card: "summary_large_image",
