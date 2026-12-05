@@ -1190,7 +1190,7 @@
   }
 
   .app-shell .desktop-nav .desktop-nav-items button.selected {
-    border-color:color-mix(in srgb, var(--line) 12%, transparent) !important;
+    border-color:var(--line) !important;
     background:var(--haddir-accent-soft, color-mix(in srgb, var(--haddir-accent) 9%, transparent)) !important;
     color:var(--haddir-accent, var(--haddir-accent)) !important;
     font-weight: 700 !important;
@@ -1439,7 +1439,7 @@
     bottom: 0 !important;
     inset-inline-start: 40% !important;
     width: 0 !important;
-    border-inline-start:1px dashed color-mix(in srgb, var(--line) 28%, transparent) !important;
+    border-inline-start:1px dashed var(--line) !important;
     pointer-events: none !important;
   }
 
@@ -1561,7 +1561,7 @@
     min-height: 36px !important;
     margin-top: 8px !important;
     padding: 0 12px !important;
-    border:1px solid color-mix(in srgb, var(--line) 18%, transparent) !important;
+    border:1px solid var(--line) !important;
     border-radius:10px !important;
     background:var(--haddir-accent-soft, color-mix(in srgb, var(--haddir-accent) 8%, transparent)) !important;
     color:var(--haddir-accent, var(--haddir-accent)) !important;
