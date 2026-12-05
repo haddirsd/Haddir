@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    images: ["https://haddir-ticket.vercel.app/og-image.png"],
+    images: ["/og-image.png"],
   },
   icons: {
     icon: [
