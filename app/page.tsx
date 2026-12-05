@@ -5,7 +5,7 @@ type PageProps = {
   searchParams: Promise<{ event?: string | string[] }>;
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://haddir-ticket.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.haddir.net";
 const defaultImage = "/og-image.png";
 
 function logSocialMetadataMetrics(metrics: {
