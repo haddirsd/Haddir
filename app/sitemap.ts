@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://haddir.net";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.haddir.net";
 const pageSize = 1000;
 
 export const revalidate = 3600;
