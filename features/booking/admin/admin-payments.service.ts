@@ -42,28 +42,44 @@ export async function listAdminPayments(page = 0, eventId: string | null = null)
 
 export async function reviewAdminPayment(
   submissionId: string, decision: AdminPaymentDecision, rejectionReason: string | null
-): Promise<{ data: AdminPaymentReviewResult | null; error: string | null }> {
+): Promise<{ data: AdminPaymentReviewResult | null; error: string | null; emailError: string | null }> {
   const supabase = getSupabaseBrowserClient();
-  if (!supabase) return { data: null, error: "تعذر الاتصال بقاعدة البيانات." };
+  if (!supabase) return { data: null, error: "تعذر الاتصال بقاعدة البيانات.", emailError: null };
   const { data, error } = await supabase.rpc("review_payment_submission", {
     p_submission_id: submissionId, p_decision: decision, p_rejection_reason: rejectionReason,
   });
-  if (error) return { data: null, error: error.message || "تعذرت مراجعة إثبات الدفع." };
+  if (error) return { data: null, error: error.message || "تعذرت مراجعة إثبات الدفع.", emailError: null };
 
   const bookingId = data?.booking_id || null;
-  if (bookingId) {
-    void supabase.functions.invoke("send-booking-email", {
-      body: { booking_id: bookingId, decision },
-    }).then(({ data: emailResult, error: emailError }) => {
-      if (emailError || emailResult?.sent !== true) {
-        console.warn("[booking] Booking decision email could not be sent:", emailError || emailResult);
-      }
-    }).catch((emailError: unknown) => {
-      console.warn("[booking] Booking decision email request failed:", emailError);
-    });
+  const result = { bookingId, ticketsCreated: Number(data?.tickets_created || 0) };
+  if (!bookingId) {
+    return { data: result, error: null, emailError: "تمت المراجعة، لكن لم يُرجع النظام رقم الحجز لإرسال البريد." };
   }
 
-  return { data: { bookingId, ticketsCreated: Number(data?.tickets_created || 0) }, error: null };
+  // Wait for the email worker so delivery failures are visible to the admin.
+  const { data: emailResult, error: emailInvocationError } = await supabase.functions.invoke("send-booking-email", {
+    body: { booking_id: bookingId, decision },
+  });
+
+  if (emailInvocationError) {
+    console.warn("[booking] Booking decision email invocation failed:", emailInvocationError);
+    return {
+      data: result,
+      error: null,
+      emailError: emailInvocationError.message || "تعذر الاتصال بخدمة إرسال البريد.",
+    };
+  }
+
+  if (emailResult?.sent !== true) {
+    console.warn("[booking] Booking decision email was not sent:", emailResult);
+    return {
+      data: result,
+      error: null,
+      emailError: emailResult?.status || "لم تؤكد خدمة البريد إرسال الرسالة.",
+    };
+  }
+
+  return { data: result, error: null, emailError: null };
 }
 
 
