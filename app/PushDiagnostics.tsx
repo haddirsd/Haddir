@@ -53,7 +53,7 @@ export function PushDiagnostics() {
     <aside dir="rtl" role="status" aria-live="polite" style={{
       position: "fixed", zIndex: 10002, inset: "12px 12px auto", maxWidth: 520,
       maxHeight: "75vh", overflow: "auto", marginInline: "auto", padding: 14,
-      border: "1px solid #5B2EFF", borderRadius: 14, background: "#fff", color: "#171717",
+      border: "1px solid var(--haddir-accent)", borderRadius: 14, background: "var(--surface)", color: "var(--fg)",
       boxShadow: "0 8px 28px rgba(0,0,0,.22)", fontFamily: "sans-serif", fontSize: 13,
     }}>
       <strong>تشخيص استقبال إشعارات حاضر</strong>
@@ -72,7 +72,7 @@ export function PushDiagnostics() {
         </ol>
       )}
       <button type="button" onClick={() => setVisible(false)} style={{
-        border: 0, borderRadius: 8, padding: "8px 12px", background: "#5B2EFF",
+        border: 0, borderRadius: 8, padding: "8px 12px", background: "var(--haddir-accent)",
         color: "#fff", font: "inherit",
       }}>إغلاق</button>
     </aside>

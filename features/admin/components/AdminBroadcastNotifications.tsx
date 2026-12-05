@@ -120,7 +120,7 @@ export default function AdminBroadcastNotifications() {
       </div>
 
       {feedback && <div className={"admin-broadcast-feedback " + feedback.type} role="status">{feedback.text}</div>}
-      {confirming && <p style={{ marginTop: 12, color: "#a56a24" }}>تأكيد أخير: سيتم إرسال العنوان والتفاصيل إلى جميع حسابات حاضر.</p>}
+      {confirming && <p style={{ marginTop: 12, color: "var(--haddir-gold)" }}>تأكيد أخير: سيتم إرسال العنوان والتفاصيل إلى جميع حسابات حاضر.</p>}
     </section>
   );
 }
