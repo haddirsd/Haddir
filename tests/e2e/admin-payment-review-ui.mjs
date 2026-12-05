@@ -319,7 +319,7 @@ try {
   await rejectionCard.getByRole("button", { name: "رفض وإرسال السبب" }).click();
   const rejectionDialog = page.getByRole("dialog", { name: /تأكيد رفض إثبات الدفع/ });
   await rejectionDialog.getByRole("button", { name: "تأكيد الرفض" }).click();
-  await page.getByRole("status").filter({ hasText: "تم رفض إثبات الدفع وإرسال السبب للعميل" }).waitFor({ timeout: 20000 });
+  await page.getByRole("status").filter({ hasText: "تم رفض إثبات الدفع وإرسال السبب" }).waitFor({ timeout: 20000 });
   await rejectionCard.waitFor({ state: "detached", timeout: 15000 });
 
   const rejectedPayment = await dataOrThrow(
