@@ -135,7 +135,7 @@
 .page-loader{position:fixed;z-index:200;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0d1d20a8;color:#fff;backdrop-filter:blur(4px)}
 .loader-ring{width:46px;height:46px;border:4px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:haddir-spin .8s linear infinite}
 @keyframes haddir-spin{to{transform:rotate(360deg)}}
-.theme-dark{--bg:#11191b;--fg:#edf7f9;--muted:#a9bdc1;--line:#304144;background:var(--bg);color:var(--fg)}
+.theme-dark{background:var(--bg);color:var(--fg)}
 .theme-dark .topbar,.theme-dark .screen-topbar,.theme-dark .event-card,.theme-dark .notification-item,.theme-dark .profile-card,.theme-dark .detail-topbar,.theme-dark .tier-card,.theme-dark .checkout-section,.theme-dark .checkout-event,.theme-dark .payment-summary,.theme-dark .empty-panel{background:var(--surface);color:var(--fg);border-color:var(--line)}
 .theme-dark .event-body,.theme-dark .detail-content,.theme-dark .payment-screen,.theme-dark .screen{color:var(--fg)}
 .theme-dark .event-title,.theme-dark .detail-section h2,.theme-dark .screen-heading h1{color:var(--fg)}
@@ -239,7 +239,7 @@
 html[data-theme="dark"] body{background:var(--bg);color:var(--fg)}
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none}
 .auth-theme-toggle{margin:0 0 18px;padding:9px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface,#fff);color:var(--fg);font-size:11px;font-weight:700}
-.theme-dark{--bg:#11191b;--fg:#edf7f9;--muted:#a9bdc1;--line:#304144;--surface:#1a272a;--surface-soft:#212f32;--green:#8bd2e0;--dark:#b5e8f2;background:var(--bg);color:var(--fg)}
+.theme-dark{background:var(--bg);color:var(--fg)}
 .theme-dark .auth-gate{background:var(--bg)}
 .theme-dark .auth-card,.theme-dark .search-box,.theme-dark .home-search,.theme-dark .category,.theme-dark .empty-state,.theme-dark .checkout-label select,.theme-dark .account-details>div,.theme-dark .receipt-upload,.theme-dark .success-summary,.theme-dark .booking-steps,.theme-dark .detail-quantity,.theme-dark .gatekeeper-card,.theme-dark .haddir-ticket,.theme-dark .step,.theme-dark .payment-placeholder,.theme-dark .payment-summary,.theme-dark .checkout-total,.theme-dark .payment-icon,.theme-dark .profile-card,.theme-dark .notification-item,.theme-dark .ticket-card,.theme-dark .tier-card,.theme-dark .checkout-section,.theme-dark .checkout-event,.theme-dark .event-card,.theme-dark .bottom-nav,.theme-dark .screen-topbar,.theme-dark .topbar,.theme-dark .detail-topbar{background:var(--surface);color:var(--fg);border-color:var(--line)}
 .theme-dark .home-search input,.theme-dark .search-box input,.theme-dark .auth-card input,.theme-dark .checkout-label select,.theme-dark .gatekeeper-input input{background:transparent;color:var(--fg)}
@@ -1560,10 +1560,10 @@ body{font-size:16px}
 
 /* Full dark-mode coverage: shared tokens, admin, staff and account controls */
 .theme-dark{
-  --card-bg:#1a272a;
+  
   --border-color:#304144;
   --border:#304144;
-  --primary:#8bd2e0;
+  
 }
 
 /* Administration workspace follows the same saved theme as the customer app */
@@ -1992,18 +1992,18 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(132,218,235,.13),transpar
    Font remains IBM Plex Sans Arabic.
    ========================================================= */
 :root{
-  --bg:#eef6f9;
-  --fg:#082028;
-  --muted:#52707a;
-  --line:rgba(8,75,91,.13);
-  --surface:rgba(255,255,255,.78);
-  --surface-soft:#d8ecf3;
-  --green:#0284c7;
-  --dark:#075985;
-  --haddir-accent:#0284c7;
-  --haddir-accent-strong:#036b9e;
-  --haddir-glass:rgba(255,255,255,.72);
-  --haddir-shadow:0 18px 50px rgba(5,45,58,.09);color-scheme:light;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  color-scheme:light;
 }
 html[data-theme="dark"]{color-scheme:dark}
 html[data-theme="dark"] body{background:#030b0e;color:#e7f7fb;
@@ -2014,18 +2014,18 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(56,189,248,.10),transparen
 }
 ::selection{background:rgba(56,189,248,.3);color:var(--fg)}
 .theme-dark{
-  --bg:#030b0e;
-  --fg:#e7f7fb;
-  --muted:#91aeb8;
-  --line:rgba(125,211,228,.17);
-  --surface:rgba(7,29,36,.78);
-  --surface-soft:#0b2630;
-  --green:#38bdf8;
-  --dark:#0ea5e9;
-  --haddir-accent:#38bdf8;
-  --haddir-accent-strong:#7dd3fc;
-  --haddir-glass:rgba(7,29,36,.72);
-  --haddir-shadow:0 20px 60px rgba(0,0,0,.32);background:radial-gradient(ellipse at 12% -5%,rgba(14,165,233,.16),transparent 34rem),
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  background:radial-gradient(ellipse at 12% -5%,rgba(14,165,233,.16),transparent 34rem),
     radial-gradient(ellipse at 100% 30%,rgba(8,145,178,.10),transparent 32rem),
     var(--bg);color:var(--fg);
 }
@@ -2204,37 +2204,37 @@ input:focus,textarea:focus,select:focus{border-color:var(--green)!important;box-
    Presentation layer only. IBM Plex Sans Arabic remains the app font.
    ========================================================= */
 :root{
-  --bg:#eef6f9;
-  --fg:#082028;
-  --muted:rgba(8,32,40,.65);
-  --line:rgba(8,55,71,.14);
-  --surface:rgba(255,255,255,.68);
+  
+  
+  
+  
+  
   --surface-strong:rgba(255,255,255,.84);
-  --surface-soft:rgba(216,236,243,.76);
-  --green:#0284c7;
-  --dark:#075985;
-  --haddir-accent:#0284c7;
+  
+  
+  
+  
   --haddir-accent-soft:rgba(2,132,199,.15);
   --haddir-accent-glow:rgba(2,132,199,.20);
   --haddir-glass-blur:22px;
   --haddir-glass-border:rgba(255,255,255,.66);
-  --haddir-glass-shadow:0 18px 44px rgba(4,47,60,.11),inset 0 1px 0 rgba(255,255,255,.62);
+  
 }
 .theme-dark{
-  --bg:#030b0e;
-  --fg:#fff;
-  --muted:rgba(255,255,255,.62);
-  --line:rgba(255,255,255,.14);
-  --surface:rgba(255,255,255,.06);
+  
+  
+  
+  
+  
   --surface-strong:rgba(7,29,36,.82);
-  --surface-soft:rgba(7,29,36,.72);
-  --green:#38bdf8;
-  --dark:#0ea5e9;
-  --haddir-accent:#38bdf8;
+  
+  
+  
+  
   --haddir-accent-soft:rgba(56,189,248,.15);
   --haddir-accent-glow:rgba(56,189,248,.35);
   --haddir-glass-border:rgba(255,255,255,.14);
-  --haddir-glass-shadow:0 20px 48px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08);
+  
 }
 body{background:radial-gradient(circle at 85% 12%,rgba(45,160,185,.22) 0%,rgba(20,88,105,.09) 32%,transparent 65%),
     radial-gradient(circle at 15% 65%,rgba(19,78,94,.10) 0%,transparent 58%),
@@ -2651,42 +2651,42 @@ button:focus-visible,[role=button]:focus-visible,a:focus-visible{outline:3px sol
    ========================================================= */
 :root,
 html[data-theme="light"]{color-scheme:light;
-  --bg:#eef6f9;
+  
   --bg-secondary:#d8ecf3;
-  --fg:#082028;
-  --muted:rgba(8,32,40,.65);
-  --line:rgba(8,55,71,.12);
-  --surface:rgba(255,255,255,.68);
+  
+  
+  
+  
   --surface-strong:rgba(255,255,255,.84);
-  --surface-soft:rgba(216,236,243,.76);
-  --green:#0284c7;
-  --dark:#075985;
-  --haddir-accent:#0284c7;
-  --haddir-accent-strong:#0369a1;
+  
+  
+  
+  
+  
   --haddir-accent-soft:rgba(2,132,199,.15);
   --haddir-accent-glow:rgba(2,132,199,.20);
   --haddir-glass-blur:22px;
   --haddir-glass-border:rgba(255,255,255,.66);
-  --haddir-glass-shadow:0 18px 44px rgba(4,47,60,.11),inset 0 1px 0 rgba(255,255,255,.62);
+  
 }
 html[data-theme="dark"],
 .theme-dark{color-scheme:dark;
-  --bg:#030b0e;
+  
   --bg-secondary:#071d24;
-  --fg:#fff;
-  --muted:rgba(255,255,255,.62);
-  --line:rgba(255,255,255,.14);
-  --surface:rgba(255,255,255,.06);
+  
+  
+  
+  
   --surface-strong:rgba(7,29,36,.82);
-  --surface-soft:rgba(7,29,36,.72);
-  --green:#38bdf8;
-  --dark:#0ea5e9;
-  --haddir-accent:#38bdf8;
-  --haddir-accent-strong:#7dd3fc;
+  
+  
+  
+  
+  
   --haddir-accent-soft:rgba(56,189,248,.15);
   --haddir-accent-glow:rgba(56,189,248,.35);
   --haddir-glass-border:rgba(255,255,255,.14);
-  --haddir-glass-shadow:0 20px 48px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08);
+  
 }
 html,body{min-height:100%;font-family:"IBM Plex Sans Arabic",Arial,sans-serif}
 html body{color:var(--fg)!important;background:radial-gradient(circle at 85% 12%,rgba(45,160,185,.22) 0%,rgba(20,88,105,.09) 32%,transparent 65%),
@@ -4355,39 +4355,39 @@ html[data-theme="dark"] .admin-panel .admin-event-editor-page .admin-event-form-
 /* Haddir visual identity — 60 / 30 / 10 color system */
 :root,
 html[data-theme="light"]{
-  --primary:#5B2EFF;
-  --accent:#FFB020;
-  --success:#0B7F6C;
-  --success-bright:#14D3B4;
-  --danger:#FF5470;
-  --bg:#F6F4FF;
-  --surface:#FFFFFF;
-  --surface-soft:#EEEAFB;
-  --text:#1A1533;
-  --text-2:#6B6590;
-  --fg:var(--text);
-  --muted:var(--text-2);
-  --green:var(--primary);
-  --dark:#4320C8;
-  --line:rgba(91,46,255,.13);color-scheme:light;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  color-scheme:light;
 }
 html[data-theme="dark"],
 .theme-dark{
-  --primary:#5B2EFF;
-  --accent:#FFB020;
-  --success:#14D3B4;
-  --success-bright:#14D3B4;
-  --danger:#FF5470;
-  --bg:#0E0B1F;
-  --surface:#1A1633;
-  --surface-soft:#241E43;
-  --text:#F4F2FF;
-  --text-2:#A9A3C9;
-  --fg:var(--text);
-  --muted:var(--text-2);
-  --green:var(--primary);
-  --dark:#B9A8FF;
-  --line:rgba(185,168,255,.17);color-scheme:dark;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  color-scheme:dark;
 }
 html,body{background:var(--bg);color:var(--text)}
 .app-shell,.admin-shell,.admin-loading,.admin-denied,
@@ -4496,42 +4496,42 @@ html,body{background:var(--bg);color:var(--text)}
 
 /* Corrected theme scoping: the theme class is on the app root itself. */
 :root{
-  --primary:#5B2EFF;
-  --accent:#FFB020;
-  --success:#0B7F6C;
-  --success-bright:#14D3B4;
-  --danger:#FF5470;
-  --bg:#F6F4FF;
-  --surface:#FFFFFF;
-  --surface-soft:#EEEAFB;
-  --text:#1A1533;
-  --text-2:#6B6590;
-  --fg:var(--text);
-  --muted:var(--text-2);
-  --green:var(--primary);
-  --dark:#4320C8;
-  --line:rgba(91,46,255,.13);
-  --haddir-accent:var(--primary);
-  --haddir-accent-strong:#4320C8;
-  --haddir-glass:rgba(255,255,255,.94);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   --surface-strong:#FFFFFF;
   --glass-bg:#FFFFFF;
   --glass-bg-strong:rgba(255,255,255,.97);color-scheme:light;
 }
 html[data-theme="dark"]{
-  --bg:#0E0B1F;
-  --surface:#1A1633;
-  --surface-soft:#241E43;
-  --text:#F4F2FF;
-  --text-2:#A9A3C9;
-  --fg:var(--text);
-  --muted:var(--text-2);
-  --green:var(--primary);
-  --dark:#B9A8FF;
-  --line:rgba(185,168,255,.17);
-  --haddir-accent:var(--primary);
-  --haddir-accent-strong:#B9A8FF;
-  --haddir-glass:rgba(26,22,51,.96);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   --surface-strong:#1A1633;
   --glass-bg:#1A1633;
   --glass-bg-strong:rgba(26,22,51,.98);color-scheme:dark;
@@ -4540,36 +4540,36 @@ html[data-theme="dark"]{
 :is(.admin-shell.theme-dark, html[data-theme="dark"] .admin-shell:not(.theme-dark)),
 .theme-dark.admin-loading,
 .theme-dark.admin-denied{
-  --bg:#0E0B1F;
-  --surface:#1A1633;
-  --surface-soft:#241E43;
-  --text:#F4F2FF;
-  --text-2:#A9A3C9;
-  --fg:var(--text);
-  --muted:var(--text-2);
-  --green:var(--primary);
-  --dark:#B9A8FF;
-  --line:rgba(185,168,255,.17);
-  --haddir-accent:var(--primary);
-  --haddir-accent-strong:#B9A8FF;
-  --haddir-glass:rgba(26,22,51,.96);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   --surface-strong:#1A1633;
   --glass-bg:#1A1633;
   --glass-bg-strong:rgba(26,22,51,.98);color-scheme:dark;background:var(--bg)!important;color:var(--text)!important;
 }
 .app-shell:not(.theme-dark),
 .admin-shell:not(.theme-dark){
-  --bg:#F6F4FF;
-  --surface:#FFFFFF;
-  --surface-soft:#EEEAFB;
-  --text:#1A1533;
-  --text-2:#6B6590;
-  --fg:var(--text);
-  --muted:var(--text-2);
-  --green:var(--primary);
-  --dark:#4320C8;
-  --line:rgba(91,46,255,.13);
-  --haddir-glass:rgba(255,255,255,.94);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   --surface-strong:#FFFFFF;
   --glass-bg:#FFFFFF;
   --glass-bg-strong:rgba(255,255,255,.97);color-scheme:light;background:var(--bg)!important;color:var(--text)!important;
@@ -4653,31 +4653,31 @@ html[data-theme="dark"] :is(.app-shell.theme-dark, html[data-theme="dark"] .app-
 
 /* Haddir 60-30-10 palette — final semantic pass across customer and admin screens. */
 :root{
-  --primary:#5B2EFF;
-  --accent:#FFB020;
-  --success:#0B7F6C;
-  --success-bright:#14D3B4;
-  --danger:#FF5470;
-  --bg:#F6F4FF;
-  --surface:#FFFFFF;
-  --surface-soft:#EEEAFB;
-  --text:#1A1533;
-  --text-2:#6B6590;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   --purple-soft:#B9A8FF;
 }
 html[data-theme="dark"]{
-  --bg:#0E0B1F;
-  --surface:#1A1633;
-  --surface-soft:#241E43;
-  --text:#F4F2FF;
-  --text-2:#A9A3C9;
-  --success:#14D3B4;
+  
+  
+  
+  
+  
+  
 }
 .app-shell:not(.theme-dark),.admin-shell:not(.theme-dark){
-  --success:#0B7F6C;
+  
 }
 :is(.app-shell.theme-dark, html[data-theme="dark"] .app-shell:not(.theme-dark)),:is(.admin-shell.theme-dark, html[data-theme="dark"] .admin-shell:not(.theme-dark)){
-  --success:#14D3B4;
+  
 }
 
 /* Replace legacy teal/blue accents with the approved purple identity. */
@@ -4831,10 +4831,10 @@ html[data-theme="dark"]{
 /* Night mode background: Haddir purple fading smoothly into black. */
 :is(.app-shell.theme-dark, html[data-theme="dark"] .app-shell:not(.theme-dark)),
 :is(.admin-shell.theme-dark, html[data-theme="dark"] .admin-shell:not(.theme-dark)) {
-  --bg:#5D2FFF;background:linear-gradient(155deg,var(--haddir-accent) 0%,var(--bg) 48%,#000000 100%)!important;
+  background:linear-gradient(155deg,var(--haddir-accent) 0%,var(--bg) 48%,#000000 100%)!important;
 }
 :is(.app-shell.theme-dark, html[data-theme="dark"] .app-shell:not(.theme-dark)) .detail-screen {
-  --bg:#5D2FFF;background:linear-gradient(155deg,var(--haddir-accent) 0%,var(--bg) 48%,#000000 100%)!important;
+  background:linear-gradient(155deg,var(--haddir-accent) 0%,var(--bg) 48%,#000000 100%)!important;
 }
 
 
@@ -5057,7 +5057,7 @@ html[data-theme="dark"] body,
 :is(.app-shell.theme-dark, html[data-theme="dark"] .app-shell:not(.theme-dark)),
 :is(.admin-shell.theme-dark, html[data-theme="dark"] .admin-shell:not(.theme-dark)),
 .theme-dark.admin-denied{
-  --bg:#1D135D!important;
+  
 }
 html[data-theme="dark"] body,
 html[data-theme="dark"] .app-shell,
@@ -5446,7 +5446,7 @@ html[data-theme="dark"] .auth-gate,
 
 /* Administration: purple replaces inherited teal accents; status colors remain semantic. */
 .admin-shell:not(.theme-dark){
-  --admin-brand:#5B2EFF;
+  
   --admin-brand-soft:#EEEAFB;
   --admin-brand-border:rgba(91,46,255,.18);background:var(--bg)!important;color:var(--fg)!important;
 }
@@ -5678,28 +5678,28 @@ html[data-theme="dark"] .auth-gate,
 
 /* Haddir dashboard visual audit — unified admin, supervisor, advertiser and gatekeeper surfaces. */
 .admin-shell{
-  --primary:#5B2EFF;
+  
   --primary-soft:rgba(91,46,255,.09);
-  --bg:#F6F4FF;
-  --surface:#FFFFFF;
+  
+  
   --surface-strong:#FFFFFF;
-  --surface-soft:#F6F4FF;
-  --fg:#1A1533;
-  --muted:#6B6590;
-  --line:rgba(91,46,255,.14);
-  --green:#0B7F6C;background:var(--bg)!important;color:var(--fg)!important;
+  
+  
+  
+  
+  background:var(--bg)!important;color:var(--fg)!important;
 }
 :is(.admin-shell.theme-dark, html[data-theme="dark"] .admin-shell:not(.theme-dark)){
-  --bg:#1D135D;
-  --surface:#1A1633;
+  
+  
   --surface-strong:#1A1633;
-  --surface-soft:#241B49;
-  --fg:#F4F2FF;
-  --muted:#A9A3C9;
-  --line:rgba(185,168,255,.20);
-  --primary:#5B2EFF;
+  
+  
+  
+  
+  
   --primary-soft:rgba(91,46,255,.18);
-  --green:#34D399;background:#1D135D!important;color:var(--fg)!important;
+  background:#1D135D!important;color:var(--fg)!important;
 }
 .admin-shell .admin-sidebar,
 .admin-shell .admin-topbar{background:var(--surface)!important;color:var(--fg)!important;border-color:var(--line)!important;
@@ -6588,7 +6588,7 @@ html[data-theme="dark"] .booking-success-backdrop .booking-success-dialog .succe
 .admin-event-report {
   --report-ink: #241b45;
   --report-muted: #6b6590;
-  --report-primary: #5b2eff;
+  
   --report-primary-soft: #f1edff;
   --report-border: #e5defb;
   --report-surface: #ffffff;
@@ -7483,22 +7483,22 @@ html[data-theme="dark"] .booking-success-backdrop .booking-success-dialog .succe
 /* Dark-mode audit corrections: align legacy tokens with the active purple palette. */
 html[data-theme="dark"] {
   --card: var(--surface);
-  --card-bg: var(--surface);
+  
   --border-color: var(--line);
   --border: var(--line);
-  --text-2: #A9A3C9;
-  --muted: #A9A3C9;
+  
+  
 }
 html[data-theme="dark"] .app-shell,
 html[data-theme="dark"] .app-shell.theme-dark,
 html[data-theme="dark"] .admin-shell,
 html[data-theme="dark"] .admin-shell.theme-dark {
   --card: var(--surface);
-  --card-bg: var(--surface);
+  
   --border-color: var(--line);
   --border: var(--line);
-  --text-2: #A9A3C9;
-  --muted: #A9A3C9;
+  
+  
 }
 
 /* Payment step labels need AA contrast on the dark checkout canvas. */
