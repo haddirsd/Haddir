@@ -49,7 +49,21 @@ export async function reviewAdminPayment(
     p_submission_id: submissionId, p_decision: decision, p_rejection_reason: rejectionReason,
   });
   if (error) return { data: null, error: error.message || "تعذرت مراجعة إثبات الدفع." };
-  return { data: { bookingId: data?.booking_id || null, ticketsCreated: Number(data?.tickets_created || 0) }, error: null };
+
+  const bookingId = data?.booking_id || null;
+  if (bookingId) {
+    void supabase.functions.invoke("send-booking-email", {
+      body: { booking_id: bookingId, decision },
+    }).then(({ data: emailResult, error: emailError }) => {
+      if (emailError || emailResult?.sent !== true) {
+        console.warn("[booking] Booking decision email could not be sent:", emailError || emailResult);
+      }
+    }).catch((emailError: unknown) => {
+      console.warn("[booking] Booking decision email request failed:", emailError);
+    });
+  }
+
+  return { data: { bookingId, ticketsCreated: Number(data?.tickets_created || 0) }, error: null };
 }
 
 
