@@ -12,7 +12,7 @@ export const viewport: Viewport = {
   themeColor: "#5B2EFF",
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://haddir.net";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.haddir.net";
 const organizationId = new URL("/#organization", siteUrl).toString();
 
 const structuredData = [
