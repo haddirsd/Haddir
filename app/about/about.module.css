@@ -1,11 +1,11 @@
  .page {
-  --about-bg: #f7f5ff;
-  --about-surface: #ffffff;
-  --about-text: #211a3d;
-  --about-muted: #716b86;
-  --about-line: #e9e4f5;
-  --about-primary: #5d2fff;
-  --about-primary-soft: #f0ebff;
+  --about-bg: var(--bg);
+  --about-surface: var(--surface);
+  --about-text: var(--fg);
+  --about-muted: var(--muted);
+  --about-line: var(--line);
+  --about-primary: var(--haddir-accent);
+  --about-primary-soft: var(--surface-soft);
   min-height: 100vh;
   padding: 24px 20px 32px;
   background:
@@ -88,7 +88,7 @@
   border: 1px solid var(--about-line);
   border-radius: 28px;
   background: var(--about-surface);
-  box-shadow: 0 22px 70px rgba(47, 29, 102, .08);
+  box-shadow: var(--haddir-shadow);
 }
 
 .aboutCard::before {
@@ -96,7 +96,7 @@
   top: 0;
   inset-inline: 0;
   height: 4px;
-  background: linear-gradient(90deg, #ffb020, var(--about-primary));
+  background: linear-gradient(90deg, var(--haddir-gold), var(--about-primary));
   content: "";
 }
 
@@ -117,7 +117,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #ffb020;
+  background: var(--haddir-gold);
 }
 
 .heading {
@@ -131,7 +131,7 @@
   width: 58px;
   height: 58px;
   border-radius: 19px 19px 19px 6px;
-  box-shadow: 0 9px 24px rgba(93, 47, 255, .22);
+  box-shadow: var(--haddir-glass-shadow);
   font-size: 30px;
 }
 
@@ -180,7 +180,7 @@
   width: 25px;
   height: 3px;
   border-radius: 99px;
-  background: #ffb020;
+  background: var(--haddir-gold);
 }
 
 .footer {
@@ -198,29 +198,6 @@
   width: 4px;
   height: 4px;
   background: var(--about-primary);
-}
-
-:global(html[data-theme="dark"]) .page {
-  --about-bg: #1d135d;
-  --about-surface: #261c69;
-  --about-text: #f5f2ff;
-  --about-muted: #c0b9df;
-  --about-line: rgba(205, 192, 255, .18);
-  --about-primary: #a995ff;
-  --about-primary-soft: rgba(169, 149, 255, .14);
-  background:
-    radial-gradient(ellipse at 12% 5%, rgba(169, 149, 255, .13), transparent 34%),
-    var(--about-bg);
-}
-
-:global(html[data-theme="dark"]) .brandMark,
-:global(html[data-theme="dark"]) .headingMark {
-  color: #fff;
-  background: #5d2fff;
-}
-
-:global(html[data-theme="dark"]) .aboutCard {
-  box-shadow: 0 24px 70px rgba(5, 2, 28, .24);
 }
 
 @media (max-width: 520px) {
