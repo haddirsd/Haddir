@@ -4,6 +4,7 @@ import { useState, type Dispatch, type SetStateAction } from "react";
 import { CheckCircle2, UserRound, ChevronLeft, ShieldCheck, ClipboardList, ScanLine, Pencil, Trash2, Scale, LockKeyhole, Info, FileText } from "lucide-react";
 import AdvertiserWorkspace from "../../advertiser/components/AdvertiserWorkspace";
 import { PushNotificationSettings } from "./PushNotificationSettings";
+import { HomeAboutSection } from "../../seo/HomeAboutSection";
 
 type AuthUser = { id: string; email?: string } | null;
 
@@ -96,6 +97,8 @@ export function ProfileWorkspace({
   </button>
   </div>
  </section>
+
+ <HomeAboutSection />
 
  {authUser&&<button className="btn profile-logout-button role-logout-button" type="button" onClick={signOut}>تسجيل الخروج</button>}
  <nav className="profile-footer" aria-label="روابط التواصل" style={{gridColumn:"1",gridRow:"5",display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"center",gap:"8px 12px",marginTop:4,padding:"10px 0 4px",fontSize:12,color:"var(--muted)"}}>
