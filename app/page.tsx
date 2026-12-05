@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import HomeClient from "./HomeClient";
-import { HomeAboutSection } from "../features/seo/HomeAboutSection";
 
 type PageProps = {
   searchParams: Promise<{ event?: string | string[] }>;
@@ -278,7 +277,7 @@ export default async function Page({ searchParams }: PageProps) {
           }}
         />
       ) : null}
-      <HomeClient homeAboutSection={<HomeAboutSection />} />
+      <HomeClient />
     </>
   );
 }
