@@ -17,6 +17,17 @@
   --haddir-glass: rgba(255, 255, 255, 0.82);
   --haddir-shadow: 0 18px 50px rgba(29, 19, 93, 0.10);
   --haddir-glass-shadow: 0 10px 30px rgba(29, 19, 93, 0.08);
+  /* Semantic aliases consumed by existing components. */
+  --primary: var(--haddir-accent);
+  --accent: var(--haddir-gold);
+  --success: #0b7f6c;
+  --success-bright: #14d3b4;
+  --danger: #ff5470;
+  --text: var(--fg);
+  --text-2: var(--muted);
+  --card-bg: var(--surface);
+  --admin-brand: var(--haddir-accent);
+  --report-primary: var(--haddir-accent);
 }
 
 :root.theme-dark,
