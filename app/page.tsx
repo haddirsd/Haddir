@@ -15,7 +15,7 @@ type PublishedEvent = {
   venue: string | null;
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://haddir.net";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.haddir.net";
 const defaultImage = "/og-image.png";
 
 function logSocialMetadataMetrics(metrics: {
